@@ -1,0 +1,6 @@
+#!/bin/sh
+# Cloudflare Pages build: publish only the website files (keeps large unused media out).
+set -e
+rm -rf dist
+mkdir dist
+cp -r *.html *.css *.js robots.txt sitemap.xml _headers _redirects assets dist/
