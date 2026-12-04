@@ -851,23 +851,16 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ════════════════════════════════════════════════════════════════════════
-   EXO MOTION — loader, page transitions, scroll reveals, headline words,
-   parallax, sticky header, reading progress, hover and logo marquee.
+   EXO MOTION — scroll reveals, parallax, sticky header, reading progress,
+   hover and logo marquee. No loader and no click delay: pages show at once.
    ════════════════════════════════════════════════════════════════════════ */
 (() => {
   const html = document.documentElement;
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // First page of the visit gets the full branded loader, later pages a quick fade.
-  let firstVisit = false;
-  try {
-    firstVisit = !sessionStorage.getItem("exo-intro");
-    sessionStorage.setItem("exo-intro", "1");
-  } catch (e) { /* private mode: treat as a later page */ }
-  if (!firstVisit || reduce) html.classList.add("m-quick");
-  if (reduce) { html.classList.add("m-loaded"); return; }
+  if (reduce) return;
 
-  const SCOPE = "main, .blog-hero-banner, .press-hero";
+  const SCOPE = "main";
   const TARGETS = [
     "h1", "h2", "h3", ".eyebrow", ".hero-kicker", ".section-heading", ".feature-tags",
     "p", "li", "blockquote", "table", "figure", "img", "video", ".button", ".btn",
@@ -876,6 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ].join(",");
   const SKIP = [
     "header", "footer", "[data-site-header]", "[data-site-footer]", ".hero-slider", ".section-rail",
+    ".page-hero", ".blog-index-hero", ".detail-hero", ".blog-hero-banner", ".press-hero",
     ".solution-panel", "[role='tabpanel']", ".story-track *", ".client-logos", ".m-marquee",
     ".sr-only", "[hidden]", "details > :not(summary)", "dialog", "form *"
   ].join(",");
@@ -885,36 +879,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let targets = [];
   let io = null;
-  let started = false;
   let progressBar = null;
 
-  /* ── Headline split into rising words ─────────────────────────────── */
-  function splitHeadline() {
-    const h1 = [...document.querySelectorAll(SCOPE.split(",").map(s => s.trim() + " h1").join(","))]
-      .find(h => !h.closest(SKIP) && h.offsetWidth > 0 && [...h.childNodes].every(n => n.nodeType === 3));
-    if (!h1) return null;
-    const words = h1.textContent.trim().split(/\s+/);
-    h1.textContent = "";
-    words.forEach((word, i) => {
-      const outer = document.createElement("span");
-      outer.className = "m-w";
-      const inner = document.createElement("span");
-      inner.textContent = word;
-      inner.style.setProperty("--m-wd", `${Math.min(i * 0.055, 0.6)}s`);
-      outer.appendChild(inner);
-      h1.appendChild(outer);
-      if (i < words.length - 1) h1.appendChild(document.createTextNode(" "));
-    });
-    h1.classList.add("m-split");
-    return h1;
-  }
-
   /* ── Collect reveal targets (outermost only, visible, in reading order) ── */
-  function collect(skipEl) {
+  function collect() {
     const found = [];
     document.querySelectorAll(SCOPE).forEach(root => {
       root.querySelectorAll(TARGETS).forEach(el => {
-        if (el === skipEl || el.closest(SKIP)) return;
+        if (el.closest(SKIP)) return;
         if (!el.offsetWidth && !el.offsetHeight) return;
         found.push(el);
       });
@@ -943,35 +915,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ── Intro: lift the veil, then reveal what is already on screen ─── */
-  function finish() {
-    if (started) return;
-    started = true;
-    html.classList.add("m-loaded");
-    const base = firstVisit ? 0.18 : 0.02;
-    const h1 = document.querySelector(".m-split");
-    if (h1) window.setTimeout(() => h1.classList.add("m-words-in"), base * 1000);
-    const vh = window.innerHeight;
-    const onScreen = targets.filter(el => el.getBoundingClientRect().top < vh * 0.94);
-    reveal(onScreen, base + 0.1);
-    targets.filter(el => !onScreen.includes(el)).forEach(el => io && io.observe(el));
-  }
-
+  /* ── Reveals: only what starts below the fold is hidden, so nothing on screen ever blinks ── */
   function setupReveals() {
-    const h1 = splitHeadline();
-    targets = collect(h1);
-    targets.forEach(el => {
-      el.classList.add("m-r");
-      if (el.matches(MEDIA)) el.classList.add("m-media");
-      else if (el.matches(CARD)) el.classList.add("m-card");
-    });
-    if (!("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("m-in")); return; }
+    if (!("IntersectionObserver" in window)) return;
+    const vh = window.innerHeight;
+    targets = collect().filter(el => el.getBoundingClientRect().top > vh * 0.98);
     io = new IntersectionObserver(entries => {
       const batch = entries.filter(e => e.isIntersecting).map(e => e.target)
         .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
       batch.forEach(el => io.unobserve(el));
       reveal(batch, 0);
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(el => {
+      el.classList.add("m-r");
+      if (el.matches(MEDIA)) el.classList.add("m-media");
+      else if (el.matches(CARD)) el.classList.add("m-card");
+      io.observe(el);
+    });
   }
 
   /* ── Hover lift and image zoom on clickable cards ─────────────────── */
@@ -1061,26 +1021,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ── Page transitions on internal links ───────────────────────────── */
-  function setupTransitions() {
-    document.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const a = event.target.closest && event.target.closest("a[href]");
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-      if (url.pathname === location.pathname && url.search === location.search) return;
-      if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return;
-      event.preventDefault();
-      html.classList.add("m-leaving");
-      window.setTimeout(() => { location.href = a.href; }, 260);
-      window.setTimeout(() => html.classList.remove("m-leaving"), 4000);
-    });
-    window.addEventListener("pageshow", event => {
-      if (event.persisted) { html.classList.remove("m-leaving"); html.classList.add("m-loaded", "m-quick"); }
-    });
-  }
-
   function init() {
     try {
       progressBar = document.createElement("div");
@@ -1091,19 +1031,12 @@ document.addEventListener("DOMContentLoaded", () => {
       setupReveals();
       setupHover();
       setupParallax();
-      setupTransitions();
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
       onScroll();
     } catch (error) {
       document.querySelectorAll(".m-r").forEach(el => el.classList.remove("m-r"));
     }
-    if (!firstVisit) { requestAnimationFrame(finish); return; }
-    const minShow = 950;
-    const done = () => window.setTimeout(finish, Math.max(0, minShow - performance.now()));
-    if (document.readyState === "complete") done();
-    else window.addEventListener("load", done, { once: true });
-    window.setTimeout(finish, 2300);
   }
 
   // Run after the site's own start-up code (header, footer, carousels) has built the page.

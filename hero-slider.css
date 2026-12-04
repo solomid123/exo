@@ -48,7 +48,7 @@
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgb(8 12 24 / 72%) 0%, rgb(8 12 24 / 30%) 32%, transparent 58%);
 }
-.hs-slide--hero .hs-media::after { content: none; }
+.hs-slide--hero .hs-media::after, .hs-slide--video .hs-media::after { content: none; }
 
 /* Headline overlaid bottom-left */
 .hs-overlay {
