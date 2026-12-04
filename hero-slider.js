@@ -163,19 +163,26 @@
   // Promo video
   if (promo) {
     promo.loop = true;
-    // Only a real loading failure stops the video: retry once, then fall back to a timed slide.
-    let retried = false;
-    promo.addEventListener("error", () => {
+    // If the video cannot be loaded from this server, switch once to the backup copy,
+    // and only after that fall back to a timed slide.
+    let usedBackup = false;
+    function onVideoError() {
       if (!promo.error) return;
-      if (!retried) {
-        retried = true;
-        window.setTimeout(() => { promo.load(); syncVideo(); }, 1500);
+      const backup = promo.dataset.backup;
+      if (backup && !usedBackup) {
+        usedBackup = true;
+        promo.src = backup;
+        promo.load();
+        videoUsable = true;
+        syncVideo();
         return;
       }
       videoUsable = false;
       elapsed = 0;
       if (soundBtn) soundBtn.hidden = true;
-    });
+    }
+    promo.addEventListener("error", onVideoError);
+    if (promo.error) onVideoError();
     // If the browser refused muted autoplay (battery saver), start on the visitor's first interaction.
     const wake = () => {
       if (videoUsable || !promo || promo.error) return;
