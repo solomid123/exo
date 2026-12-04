@@ -1717,3 +1717,126 @@ textarea {
     font-size: 0.7rem;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   EXO MOTION — page crossfade, banner entrance, scroll reveals, parallax,
+   sticky header, reading progress, hover, logo marquee, living backgrounds.
+   No full-screen loader: the page is never hidden while it loads.
+   Everything is switched off for visitors who ask for reduced motion.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* Older reveal systems are replaced by EXO MOTION: content is always readable without JS. */
+html body [data-reveal], html body [data-reveal].is-visible,
+html body [data-reveal].is-visible > *,
+html body [data-reveal].is-visible > .related-grid > * { opacity: 1; transform: none; animation: none; }
+html body .reveal.arrived { animation: none; }
+
+/* A sticky header needs a non-scrolling body ("clip" keeps the horizontal overflow fix). */
+html, body { overflow-x: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ── 1. Page to page: the browser keeps the old page on screen and crossfades
+         to the new one as soon as it is ready (no blank page, no waiting screen). ── */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: .3s;
+    animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ── 2. Banner entrance, pure CSS: starts with the first paint, no script to wait for ── */
+  html body :is(.feature-copy, .detail-hero-content, .blog-hero-content, .press-hero-content) > * {
+    animation: m-enter .8s cubic-bezier(.16,1,.3,1) both !important;
+  }
+  html body :is(.feature-copy, .detail-hero-content, .blog-hero-content, .press-hero-content) > :nth-child(2) { animation-delay: .07s !important; }
+  html body :is(.feature-copy, .detail-hero-content, .blog-hero-content, .press-hero-content) > :nth-child(3) { animation-delay: .14s !important; }
+  html body :is(.feature-copy, .detail-hero-content, .blog-hero-content, .press-hero-content) > :nth-child(n+4) { animation-delay: .2s !important; }
+  html body :is(.page-hero, .blog-index-hero, .detail-hero, .blog-hero-banner, .press-hero) > :is(.feature-image, img, .motion-figure) {
+    animation: m-enter-media 1s cubic-bezier(.16,1,.3,1) .1s both !important;
+  }
+  .hero-slider .hs-stage { animation: m-enter-media .9s cubic-bezier(.16,1,.3,1) both; }
+  .hero-slider .hs-controls { animation: m-enter .8s cubic-bezier(.16,1,.3,1) .15s both; }
+
+  /* ── 3. Scroll reveals (only content below the fold, set by script) ── */
+  .m-r { opacity: 0; transform: translate3d(0, 26px, 0); }
+  .m-r.m-card { transform: translate3d(0, 40px, 0); }
+  .m-r.m-media { transform: translate3d(0, 30px, 0) scale(.965); }
+  .m-r.m-in {
+    opacity: 1; transform: none;
+    transition: opacity .75s ease var(--m-d, 0s), transform 1s cubic-bezier(.16,1,.3,1) var(--m-d, 0s);
+  }
+
+  /* ── 4. Hover ── */
+  @media (hover: hover) {
+    .m-hover { transition: translate .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
+    .m-hover:hover, .m-hover:focus-within { translate: 0 -6px; box-shadow: 0 20px 44px rgb(14 23 38 / 14%), 0 2px 6px rgb(14 23 38 / 6%); }
+    .m-zoom img { transition: scale .8s cubic-bezier(.2,.8,.2,1); }
+    .m-zoom:hover img, .m-zoom:focus-within img { scale: 1.05; }
+  }
+
+  /* ── 5. Parallax helpers (set by script) ── */
+  .m-par-clip { scale: 1.1; will-change: translate; }
+  .m-par-float { will-change: translate; }
+
+  /* ── 6. Living gradient behind page banners ── */
+  :is(.page-hero, .detail-hero, .blog-index-hero, .press-hero, .blog-hero-banner, .hero-slider) {
+    position: relative; isolation: isolate; overflow: hidden;
+  }
+  :is(.page-hero, .detail-hero, .blog-index-hero, .press-hero, .blog-hero-banner, .hero-slider)::before {
+    content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(26% 32% at 22% 30%, rgb(0 120 212 / 15%), transparent 70%),
+      radial-gradient(24% 30% at 78% 72%, rgb(123 92 255 / 12%), transparent 70%),
+      radial-gradient(20% 24% at 62% 18%, rgb(255 140 90 / 11%), transparent 70%);
+    animation: m-aurora 24s ease-in-out infinite alternate;
+  }
+
+  /* ── 7. Slow zoom on the active hero slide image ── */
+  .hs-slide.is-active .hs-media > img { animation: m-kenburns 16s ease-out both; }
+
+  /* ── 8. Moving client logo strip ── */
+  .m-marquee {
+    min-width: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  .m-marquee > .client-logos {
+    display: flex; width: max-content; align-items: center;
+    animation: m-marquee var(--m-speed, 40s) linear infinite;
+  }
+  .m-marquee:hover > .client-logos, .m-marquee:focus-within > .client-logos { animation-play-state: paused; }
+  html body .m-marquee > .client-logos > li {
+    flex: none; min-height: clamp(84px, 6.5vw, 116px);
+    padding: 0 clamp(26px, 3vw, 56px); border: 0;
+  }
+  .m-marquee > .client-logos img { filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
+  .m-marquee > .client-logos li:hover img { filter: none; opacity: 1; }
+
+  /* ── 9. Sticky header that hides on the way down and returns on the way up ── */
+  body:not(.page-home) > [data-site-header] {
+    position: sticky; top: 0; z-index: 60;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  html.m-head-hidden body:not(.page-home) > [data-site-header] { transform: translateY(-101%); }
+  [data-site-header] .masthead { transition: box-shadow .3s ease; }
+  html.m-scrolled [data-site-header] .masthead { box-shadow: 0 1px 0 #e4e9ef, 0 8px 26px rgb(14 23 38 / 7%); }
+
+  /* ── 10. Reading progress line ── */
+  .m-progress {
+    position: fixed; left: 0; top: 0; z-index: 2147482000; width: 100%; height: 3px;
+    background: linear-gradient(90deg, #0078d4, #7b5cff 60%, #ff8a5c);
+    transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+  }
+
+  @keyframes m-enter { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+  @keyframes m-enter-media { from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.975); } }
+  @keyframes m-aurora {
+    0%   { transform: translate3d(-4%, -3%, 0) rotate(0deg); }
+    50%  { transform: translate3d(5%, 3%, 0) rotate(7deg); }
+    100% { transform: translate3d(-2%, 5%, 0) rotate(-5deg); }
+  }
+  @keyframes m-kenburns { from { scale: 1; } to { scale: 1.08; } }
+  @keyframes m-marquee { to { transform: translateX(-50%); } }
+}
+
+@media print { .m-progress { display: none !important; } }
