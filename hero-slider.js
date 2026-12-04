@@ -163,26 +163,18 @@
   // Promo video
   if (promo) {
     promo.loop = true;
-    // If the video cannot be loaded from this server, switch once to the backup copy,
-    // and only after that fall back to a timed slide.
-    let usedBackup = false;
-    function onVideoError() {
-      if (!promo.error) return;
-      const backup = promo.dataset.backup;
-      if (backup && !usedBackup) {
-        usedBackup = true;
-        promo.src = backup;
-        promo.load();
-        videoUsable = true;
-        syncVideo();
-        return;
-      }
+    // The video lists two copies (<source>): a fast CDN copy, then the file in the repo.
+    // The browser plays the first one it can load; only if both fail does the slide fall back to a timer.
+    const sources = promo.querySelectorAll("source");
+    const lastSource = sources[sources.length - 1];
+    function giveUp() {
       videoUsable = false;
       elapsed = 0;
       if (soundBtn) soundBtn.hidden = true;
     }
-    promo.addEventListener("error", onVideoError);
-    if (promo.error) onVideoError();
+    if (lastSource) lastSource.addEventListener("error", giveUp);
+    else promo.addEventListener("error", () => { if (promo.error) giveUp(); });
+    promo.addEventListener("loadeddata", syncVideo);
     // If the browser refused muted autoplay (battery saver), start on the visitor's first interaction.
     const wake = () => {
       if (videoUsable || !promo || promo.error) return;
