@@ -181,3 +181,62 @@
 @media (prefers-reduced-motion: reduce) {
   .hs-slide, .hs-card, .hs-overlay, .hs-hero-copy { transition-duration: .01s; transition-delay: 0s; }
 }
+
+/* ═══ Intro above the slider: big centred title, lead, two actions ═══ */
+.hs-intro {
+  width: min(var(--home-width), 1180px);
+  margin: 0 auto clamp(48px, 5.4vw, 92px);
+  text-align: center;
+  color: #0e1726;
+}
+.hs-intro h1 {
+  margin: 0;
+  font: 600 clamp(38px, 5.2vw, 88px)/1.04 var(--site-heading);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.hs-intro p {
+  max-width: 62ch;
+  margin: clamp(18px, 1.8vw, 30px) auto 0;
+  font-size: clamp(17px, 1.3vw, 22px);
+  line-height: 1.5;
+  color: #1d2733;
+  text-wrap: pretty;
+}
+.hs-intro-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 14px clamp(20px, 2vw, 32px);
+  margin-top: clamp(26px, 2.6vw, 42px);
+}
+.hs-intro-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px clamp(24px, 2.2vw, 36px);
+  border-radius: 4px;
+  background: #0b2a66; color: white;
+  font: 600 clamp(15px, 1.05vw, 18px)/1.2 var(--site-font);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.hs-intro-btn:hover { background: #12398a; transform: translateY(-1px); box-shadow: 0 8px 20px rgb(11 42 102 / 22%); }
+.hs-intro-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #0b3d8c;
+  font: 600 clamp(15px, 1.05vw, 18px)/1.2 var(--site-font);
+}
+.hs-intro-link svg { width: 16px; height: 16px; transition: transform .2s; }
+.hs-intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hs-intro-link:hover svg { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hs-intro > * { animation: hs-intro-in .85s cubic-bezier(.16,1,.3,1) both; }
+  .hs-intro > :nth-child(2) { animation-delay: .08s; }
+  .hs-intro > :nth-child(3) { animation-delay: .16s; }
+  .hero-slider .hs-stage { animation-delay: .24s; }
+  .hero-slider .hs-controls { animation-delay: .34s; }
+}
+@keyframes hs-intro-in { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+
+@media (max-width: 720px) {
+  .hs-intro { margin-bottom: 30px; padding-inline: 4px; }
+  .hs-intro-actions { flex-direction: column; }
+  .hs-intro-btn { width: 100%; }
+}
