@@ -619,7 +619,9 @@ body .page-main,
 .page-blog-hub .blog-index-hero > .feature-image,
 .page-industries .page-hero > .feature-image,
 .page-presse .blog-index-hero > .feature-image,
-.page-contact .page-hero > .feature-image {
+.page-contact .page-hero > .feature-image,
+.page-projects .page-hero > .feature-image,
+.page-about .page-hero > .feature-image {
   --hero-inset: clamp(14px, 1.8vw, 28px);
   width: calc(100% - 2 * var(--hero-inset));
   height: calc(100% - 2 * var(--hero-inset));
@@ -631,7 +633,9 @@ body .page-main,
   .page-blog-hub .blog-index-hero > .feature-image,
   .page-industries .page-hero > .feature-image,
   .page-presse .blog-index-hero > .feature-image,
-  .page-contact .page-hero > .feature-image {
+  .page-contact .page-hero > .feature-image,
+  .page-projects .page-hero > .feature-image,
+  .page-about .page-hero > .feature-image {
     height: clamp(10rem, 38vw, 16rem);
   }
 }
