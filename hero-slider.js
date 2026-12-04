@@ -163,40 +163,26 @@
   // Promo video
   if (promo) {
     promo.loop = true;
-    // If the .mp4 file is not on the server, rebuild the video from its text parts.
-    let chunksTried = false;
-    async function loadFromChunks() {
-      const list = (promo.dataset.chunks || "").split(",").filter(Boolean);
-      if (chunksTried || !list.length) return false;
-      chunksTried = true;
-      try {
-        const parts = await Promise.all(list.map(url => fetch(url).then(r => {
-          if (!r.ok) throw new Error(url);
-          return r.text();
-        })));
-        const bin = atob(parts.join("").replace(/\s+/g, ""));
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        promo.src = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
-        promo.load();
-        videoUsable = true;
-        syncVideo();
-        return true;
-      } catch (e) {
-        return false;
+    // Only a real loading failure stops the video: retry once, then fall back to a timed slide.
+    let retried = false;
+    promo.addEventListener("error", () => {
+      if (!promo.error) return;
+      if (!retried) {
+        retried = true;
+        window.setTimeout(() => { promo.load(); syncVideo(); }, 1500);
+        return;
       }
-    }
-    function onVideoError() {
-      loadFromChunks().then(ok => {
-        if (ok) return;
-        videoUsable = false;
-        elapsed = 0;
-        if (soundBtn) soundBtn.hidden = true;
-      });
-    }
-    promo.addEventListener("error", onVideoError);
-    // The 404 can happen before this script runs.
-    if (promo.error || promo.networkState === 3) onVideoError();
+      videoUsable = false;
+      elapsed = 0;
+      if (soundBtn) soundBtn.hidden = true;
+    });
+    // If the browser refused muted autoplay (battery saver), start on the visitor's first interaction.
+    const wake = () => {
+      if (videoUsable || !promo || promo.error) return;
+      videoUsable = true;
+      syncVideo();
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach(type => window.addEventListener(type, wake, { passive: true }));
     soundBtn?.addEventListener("click", () => {
       setSound(!promo.muted);
       if (!promo.muted) { videoUsable = true; setPaused(false); }
