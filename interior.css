@@ -635,3 +635,20 @@ body .page-main,
     height: clamp(10rem, 38vw, 16rem);
   }
 }
+
+/* Rounded article images (blog hero banner and in-article figures) */
+.page-blog .blog-hero-banner > .feature-image {
+  --hero-inset: clamp(14px, 1.8vw, 28px);
+  width: calc(100% - 2 * var(--hero-inset));
+  height: calc(100% - 2 * var(--hero-inset));
+  margin: var(--hero-inset);
+  border-radius: clamp(16px, 1.6vw, 28px);
+  box-shadow: 0 10px 30px rgb(14 23 38 / 12%);
+}
+.page-main .blog-figure img {
+  border-radius: clamp(14px, 1.4vw, 24px);
+  box-shadow: 0 8px 24px rgb(14 23 38 / 10%);
+}
+@media (max-width: 740px) {
+  .page-blog .blog-hero-banner > .feature-image { height: clamp(10rem, 38vw, 16rem); }
+}
