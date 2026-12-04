@@ -1,4 +1,6 @@
-/* Homepage hero slider: peeking neighbours, floating card, progress bars, promo video. */
+/* Homepage hero slider: peeking neighbours, floating card, progress bars, looping promo video.
+   The promo video loops continuously; the carousel stays on it until the visitor moves on,
+   while the other slides advance on a timer and come back to the video. */
 (() => {
   const root = document.querySelector("[data-hero-slider]");
   if (!root) return;
@@ -58,9 +60,19 @@
     if (status) status.textContent = `Diapositive ${index + 1} sur ${n}`;
   }
 
+  function setSound(muted) {
+    if (!promo) return;
+    promo.muted = muted;
+    if (!soundBtn) return;
+    soundBtn.setAttribute("aria-pressed", String(!muted));
+    soundBtn.dataset.muted = String(muted);
+    soundBtn.querySelector("span").textContent = muted ? "Activer le son" : "Couper le son";
+  }
+
   function syncVideo() {
     if (!promo) return;
-    if (isVideoSlide(index) && running()) {
+    // Keep the loop running whenever the slider is on screen, even while the video slide peeks at the side.
+    if (videoUsable && running()) {
       const attempt = promo.play();
       if (attempt && attempt.catch) {
         attempt.catch(error => {
@@ -78,7 +90,8 @@
     index = (target + n) % n;
     elapsed = 0;
     render();
-    if (promo && isVideoSlide(index) && !leavingVideo) promo.currentTime = 0;
+    // No sound from a slide that is no longer in front.
+    if (leavingVideo && promo && !promo.muted) setSound(true);
     syncVideo();
   }
 
@@ -98,6 +111,7 @@
     const dt = last ? Math.min(time - last, 100) : 0;
     last = time;
     if (isVideoSlide(index)) {
+      // The video loops: its bar follows playback and the carousel waits for the visitor.
       const d = promo.duration;
       setFill(d && isFinite(d) ? promo.currentTime / d : 0);
       return;
@@ -148,17 +162,14 @@
 
   // Promo video
   if (promo) {
-    promo.addEventListener("ended", () => { if (!userPaused) go(index + 1); else promo.currentTime = 0; });
+    promo.loop = true;
     promo.addEventListener("error", () => {
       videoUsable = false;
       elapsed = 0;
       if (soundBtn) soundBtn.hidden = true;
     });
     soundBtn?.addEventListener("click", () => {
-      promo.muted = !promo.muted;
-      soundBtn.setAttribute("aria-pressed", String(!promo.muted));
-      soundBtn.querySelector("span").textContent = promo.muted ? "Activer le son" : "Couper le son";
-      soundBtn.dataset.muted = String(promo.muted);
+      setSound(!promo.muted);
       if (!promo.muted) { videoUsable = true; setPaused(false); }
     });
   }
