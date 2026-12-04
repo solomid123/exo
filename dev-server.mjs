@@ -1,10 +1,12 @@
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { pageRenderer } from "./tools/render-page.mjs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+const renderPage = pageRenderer(await readdir(root));
 const host = "127.0.0.1";
 const port = Number(process.env.PORT || 5173);
 const mime = {
@@ -25,6 +27,7 @@ const entryAssets = new Set(["styles.css", "home.css", "interior.css", "site-she
 function publicPath(pathname) {
   if (pathname === "/") return "index.html";
   const relative = pathname.slice(1);
+  if (/^[\w-]+$/.test(relative)) return relative + ".html";
   if (/^[\w-]+\.html$/.test(relative) || entryAssets.has(relative)) return relative;
   if (/^assets\/fonts\/[\w-]+\.woff2$/.test(relative) || relative === "assets/design/interior-motion.js") return relative;
   if (/^assets\/industrial\/[\w-]+\.mp4$/.test(relative)) return relative;
@@ -63,6 +66,12 @@ const server = createServer(async (request, response) => {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff"
     };
+    if (filename.endsWith(".html")) {
+      const page = renderPage(filename, await readFile(path, "utf8"));
+      headers["Content-Length"] = Buffer.byteLength(page);
+      response.writeHead(200, headers).end(request.method === "HEAD" ? undefined : page);
+      return;
+    }
     let range;
     if (headers["Content-Type"] === "video/mp4") {
       headers["Accept-Ranges"] = "bytes";
