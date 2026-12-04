@@ -26,26 +26,80 @@
     <link rel="preload" href="assets/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="hero-slider.css" />
     <script src="script.js" defer></script>
     <script src="showcase.js" defer></script>
+    <script src="hero-slider.js" defer></script>
   </head>
   <body class="page-home">
     <div data-site-header></div>
 
     <main id="contenu" class="home-main">
-      <section class="home-hero" aria-labelledby="home-title">
-        <div class="home-width hero-inner">
-          <div class="hero-copy-new">
-            <p class="hero-kicker">Bureau d’études et interventions sur site</p>
-            <h1 id="home-title">Études mécaniques et maintenance industrielle</h1>
-            <p class="hero-lead">Du modèle 3D à la remise en service, nous accompagnons vos équipes pour fiabiliser les équipements et réduire les arrêts de production.</p>
-            <div class="hero-buttons"><a class="button ice" href="#expertises">Découvrir nos expertises</a><a class="button outline" href="contact.html">Parler de mon projet</a></div>
-          </div>
-          <figure class="motion-figure" data-motion>
-              <video id="home-robotics" src="assets/industrial/industrial-robotics.mp4" poster="assets/industrial/industrial-robotics.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Bras robotisés en fonctionnement et vue aérienne d’une installation industrielle."></video>
-              <button type="button" class="motion-toggle" aria-controls="home-robotics" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
-            </figure>
+      <section class="hero-slider" id="hero-slider" data-hero-slider aria-roledescription="carrousel" aria-labelledby="home-title">
+        <h1 id="home-title" class="sr-only">ExoMaintenance : études mécaniques et maintenance industrielle</h1>
+        <div class="hs-stage">
+          <article class="hs-slide hs-slide--video" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">
+            <div class="hs-media">
+              <video data-hs-video src="assets/video/exo-promo.mp4" poster="assets/home/promo-poster.svg" muted playsinline preload="metadata" aria-label="Vidéo de présentation : conception mécanique en CAO, cotation ISO, vérification et validation par simulation."></video>
+            </div>
+            <div class="hs-card">
+              <p class="hs-eyebrow">Notre bureau d’études</p>
+              <h3>De la CAO à la validation</h3>
+              <p>Conception mécanique, cotation ISO, vérification et validation par simulation : découvrez notre méthode en vidéo.</p>
+              <a href="service-conception.html">Découvrir la conception <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="hs-overlay">
+              <h2>Vos projets mécaniques, de l’idée à la validation</h2>
+              <a class="hs-mobile-link" href="service-conception.html">Découvrir la conception <span aria-hidden="true">›</span></a>
+            </div>
+            <button type="button" class="hs-sound" data-hs-sound aria-pressed="false" data-muted="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg><span>Activer le son</span></button>
+          </article>
+
+          <article class="hs-slide hs-slide--hero" role="group" aria-roledescription="diapositive" aria-label="2 sur 3">
+            <div class="hs-media">
+              <div class="hs-hero-inner">
+                <div class="hero-copy-new hs-hero-copy">
+                  <p class="hero-kicker">Bureau d’études et interventions sur site</p>
+                  <h2 class="hs-hero-title">Études mécaniques et maintenance industrielle</h2>
+                  <p class="hero-lead">Du modèle 3D à la remise en service, nous accompagnons vos équipes pour fiabiliser les équipements et réduire les arrêts de production.</p>
+                  <div class="hero-buttons"><a class="button ice" href="#expertises">Découvrir nos expertises</a><a class="button outline" href="contact.html">Parler de mon projet</a></div>
+                </div>
+                <figure class="motion-figure" data-motion>
+                  <video id="home-robotics" src="assets/industrial/industrial-robotics.mp4" poster="assets/industrial/industrial-robotics.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Bras robotisés en fonctionnement et vue aérienne d’une installation industrielle."></video>
+                  <button type="button" class="motion-toggle" aria-controls="home-robotics" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="hs-slide" role="group" aria-roledescription="diapositive" aria-label="3 sur 3">
+            <div class="hs-media">
+              <img src="assets/home/slide-predictive.svg" alt="Capteur de vibrations sans fil fixé sur le palier d’un moteur électrique industriel." width="1600" height="900" loading="lazy">
+            </div>
+            <div class="hs-card">
+              <p class="hs-eyebrow">Maintenance prédictive</p>
+              <h3>Anticipez les pannes</h3>
+              <p>Capteurs de vibrations, analyse des huiles et ultrasons : repérez les dérives avant l’arrêt de ligne.</p>
+              <a href="service-predictive.html">Anticiper les pannes <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="hs-overlay">
+              <h2>Vos machines vous parlent. Nous savons les écouter.</h2>
+              <a class="hs-mobile-link" href="service-predictive.html">Anticiper les pannes <span aria-hidden="true">›</span></a>
+            </div>
+          </article>
         </div>
+
+        <div class="hs-controls">
+          <button type="button" class="hs-arrow" data-hs-prev aria-label="Diapositive précédente" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="hs-arrow" data-hs-next aria-label="Diapositive suivante" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          <div class="hs-bars">
+            <button type="button" class="hs-bar" aria-label="Diapositive 1 : vidéo de présentation"><i></i></button>
+            <button type="button" class="hs-bar" aria-label="Diapositive 2 : études mécaniques et maintenance industrielle"><i></i></button>
+            <button type="button" class="hs-bar" aria-label="Diapositive 3 : maintenance prédictive"><i></i></button>
+          </div>
+          <button type="button" class="hs-pause" data-hs-pause data-paused="false" aria-label="Mettre le diaporama en pause"><svg class="hs-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="hs-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        </div>
+        <p class="sr-only" data-hs-status aria-live="polite"></p>
       </section>
 
       <div class="rail-marker" aria-hidden="true"></div>
