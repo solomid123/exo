@@ -849,3 +849,264 @@ document.addEventListener("DOMContentLoaded", () => {
   revealOnScroll();
   document.querySelectorAll("[data-motion]").forEach(wireMotionFigure);
 });
+
+/* ════════════════════════════════════════════════════════════════════════
+   EXO MOTION — loader, page transitions, scroll reveals, headline words,
+   parallax, sticky header, reading progress, hover and logo marquee.
+   ════════════════════════════════════════════════════════════════════════ */
+(() => {
+  const html = document.documentElement;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // First page of the visit gets the full branded loader, later pages a quick fade.
+  let firstVisit = false;
+  try {
+    firstVisit = !sessionStorage.getItem("exo-intro");
+    sessionStorage.setItem("exo-intro", "1");
+  } catch (e) { /* private mode: treat as a later page */ }
+  if (!firstVisit || reduce) html.classList.add("m-quick");
+  if (reduce) { html.classList.add("m-loaded"); return; }
+
+  const SCOPE = "main, .blog-hero-banner, .press-hero";
+  const TARGETS = [
+    "h1", "h2", "h3", ".eyebrow", ".hero-kicker", ".section-heading", ".feature-tags",
+    "p", "li", "blockquote", "table", "figure", "img", "video", ".button", ".btn",
+    "[class*='-card']", ".story-track", ".faq-item", ".process-step", ".editorial-project",
+    ".blog-quote", ".press-quote", ".cta-band", ".press-cta", ".solution-layout", ".solution-tabs"
+  ].join(",");
+  const SKIP = [
+    "header", "footer", "[data-site-header]", "[data-site-footer]", ".hero-slider", ".section-rail",
+    ".solution-panel", "[role='tabpanel']", ".story-track *", ".client-logos", ".m-marquee",
+    ".sr-only", "[hidden]", "details > :not(summary)", "dialog", "form *"
+  ].join(",");
+  const MEDIA = "img, video, figure, .feature-image, .motion-figure, .story-track, .solution-layout";
+  const CARD = "[class*='-card'], .story-track, .faq-item, .process-step, .editorial-project, .cta-band, .press-cta";
+  const HOVER = ".related-card, .industry-card, .catalog-card, .press-featured-card, .story-card, .value-card, .info-card";
+
+  let targets = [];
+  let io = null;
+  let started = false;
+  let progressBar = null;
+
+  /* ── Headline split into rising words ─────────────────────────────── */
+  function splitHeadline() {
+    const h1 = [...document.querySelectorAll(SCOPE.split(",").map(s => s.trim() + " h1").join(","))]
+      .find(h => !h.closest(SKIP) && h.offsetWidth > 0 && [...h.childNodes].every(n => n.nodeType === 3));
+    if (!h1) return null;
+    const words = h1.textContent.trim().split(/\s+/);
+    h1.textContent = "";
+    words.forEach((word, i) => {
+      const outer = document.createElement("span");
+      outer.className = "m-w";
+      const inner = document.createElement("span");
+      inner.textContent = word;
+      inner.style.setProperty("--m-wd", `${Math.min(i * 0.055, 0.6)}s`);
+      outer.appendChild(inner);
+      h1.appendChild(outer);
+      if (i < words.length - 1) h1.appendChild(document.createTextNode(" "));
+    });
+    h1.classList.add("m-split");
+    return h1;
+  }
+
+  /* ── Collect reveal targets (outermost only, visible, in reading order) ── */
+  function collect(skipEl) {
+    const found = [];
+    document.querySelectorAll(SCOPE).forEach(root => {
+      root.querySelectorAll(TARGETS).forEach(el => {
+        if (el === skipEl || el.closest(SKIP)) return;
+        if (!el.offsetWidth && !el.offsetHeight) return;
+        found.push(el);
+      });
+    });
+    const unique = [...new Set(found)];
+    const set = new Set(unique);
+    return unique.filter(el => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (set.has(p)) return false;
+      return true;
+    });
+  }
+
+  function cleanup(el, delay) {
+    window.setTimeout(() => {
+      el.classList.remove("m-r", "m-in", "m-card", "m-media");
+      el.style.removeProperty("--m-d");
+    }, (delay + 1.15) * 1000);
+  }
+
+  function reveal(list, baseDelay) {
+    list.forEach((el, i) => {
+      const d = baseDelay + Math.min(i * 0.07, 0.49);
+      el.style.setProperty("--m-d", `${d}s`);
+      el.classList.add("m-in");
+      cleanup(el, d);
+    });
+  }
+
+  /* ── Intro: lift the veil, then reveal what is already on screen ─── */
+  function finish() {
+    if (started) return;
+    started = true;
+    html.classList.add("m-loaded");
+    const base = firstVisit ? 0.18 : 0.02;
+    const h1 = document.querySelector(".m-split");
+    if (h1) window.setTimeout(() => h1.classList.add("m-words-in"), base * 1000);
+    const vh = window.innerHeight;
+    const onScreen = targets.filter(el => el.getBoundingClientRect().top < vh * 0.94);
+    reveal(onScreen, base + 0.1);
+    targets.filter(el => !onScreen.includes(el)).forEach(el => io && io.observe(el));
+  }
+
+  function setupReveals() {
+    const h1 = splitHeadline();
+    targets = collect(h1);
+    targets.forEach(el => {
+      el.classList.add("m-r");
+      if (el.matches(MEDIA)) el.classList.add("m-media");
+      else if (el.matches(CARD)) el.classList.add("m-card");
+    });
+    if (!("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("m-in")); return; }
+    io = new IntersectionObserver(entries => {
+      const batch = entries.filter(e => e.isIntersecting).map(e => e.target)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      batch.forEach(el => io.unobserve(el));
+      reveal(batch, 0);
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }
+
+  /* ── Hover lift and image zoom on clickable cards ─────────────────── */
+  function setupHover() {
+    document.querySelectorAll(HOVER).forEach(card => {
+      if (!(card.matches("a") || card.querySelector("a"))) return;
+      card.classList.add("m-hover");
+      const ov = getComputedStyle(card).overflow;
+      if ((ov === "hidden" || ov === "clip") && card.querySelector("img")) card.classList.add("m-zoom");
+    });
+  }
+
+  /* ── Moving client logos ──────────────────────────────────────────── */
+  function setupMarquee() {
+    const list = document.querySelector(".client-logos");
+    if (!list || list.closest(".m-marquee")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "m-marquee";
+    list.parentNode.insertBefore(wrap, list);
+    wrap.appendChild(list);
+    const items = [...list.children];
+    items.forEach(li => {
+      const clone = li.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("img").forEach(img => { img.alt = ""; img.loading = "eager"; });
+      list.appendChild(clone);
+    });
+    list.style.setProperty("--m-speed", `${Math.max(28, items.length * 4.5)}s`);
+  }
+
+  /* ── Parallax ─────────────────────────────────────────────────────── */
+  const parallax = [];
+  function addParallax(selector, strength, mode) {
+    document.querySelectorAll(selector).forEach(el => {
+      if (el.closest(".hero-slider, header, footer")) return;
+      const parent = el.parentElement;
+      const ov = parent ? getComputedStyle(parent).overflow : "visible";
+      // "clip" mode zooms the picture inside its frame; otherwise the element floats gently.
+      const clipped = mode === "clip" && (ov === "hidden" || ov === "clip");
+      if (mode === "clip" && !clipped) return;
+      el.classList.add(clipped ? "m-par-clip" : "m-par-float");
+      parallax.push({ el, ref: parent || el, clipped, strength, visible: false });
+    });
+  }
+  function setupParallax() {
+    addParallax(".feature-image, .page-hero > .motion-figure, .detail-hero > img", 12, "float");
+    addParallax(".story-art img, .solution-photo img, .editorial-image-wrapper img", 0.06, "clip");
+    addParallax(".method-layout .motion-figure", 18, "float");
+    if (!("IntersectionObserver" in window)) { parallax.forEach(p => { p.visible = true; }); return; }
+    const pio = new IntersectionObserver(entries => {
+      entries.forEach(e => parallax.forEach(p => { if (p.ref === e.target) p.visible = e.isIntersecting; }));
+      onScroll();
+    }, { rootMargin: "120px 0px" });
+    new Set(parallax.map(p => p.ref)).forEach(ref => pio.observe(ref));
+  }
+  function updateParallax(vh) {
+    parallax.forEach(p => {
+      if (!p.visible) return;
+      const r = p.ref.getBoundingClientRect();
+      const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      const px = p.clipped ? -t * p.strength * p.el.offsetHeight : -t * p.strength;
+      p.el.style.translate = `0 ${px.toFixed(1)}px`;
+    });
+  }
+
+  /* ── Scroll: progress line, header state, parallax ────────────────── */
+  let lastY = window.scrollY;
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      html.classList.toggle("m-scrolled", y > 8);
+      const header = document.querySelector("[data-site-header]");
+      const menuOpen = header && header.querySelector("[aria-expanded='true']");
+      const focusIn = header && header.contains(document.activeElement);
+      if (y < 140 || menuOpen || focusIn) html.classList.remove("m-head-hidden");
+      else if (y > lastY + 6) html.classList.add("m-head-hidden");
+      else if (y < lastY - 6) html.classList.remove("m-head-hidden");
+      lastY = y;
+      updateParallax(vh);
+    });
+  }
+
+  /* ── Page transitions on internal links ───────────────────────────── */
+  function setupTransitions() {
+    document.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const a = event.target.closest && event.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;
+      if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return;
+      event.preventDefault();
+      html.classList.add("m-leaving");
+      window.setTimeout(() => { location.href = a.href; }, 260);
+      window.setTimeout(() => html.classList.remove("m-leaving"), 4000);
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) { html.classList.remove("m-leaving"); html.classList.add("m-loaded", "m-quick"); }
+    });
+  }
+
+  function init() {
+    try {
+      progressBar = document.createElement("div");
+      progressBar.className = "m-progress";
+      progressBar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(progressBar);
+      setupMarquee();
+      setupReveals();
+      setupHover();
+      setupParallax();
+      setupTransitions();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      onScroll();
+    } catch (error) {
+      document.querySelectorAll(".m-r").forEach(el => el.classList.remove("m-r"));
+    }
+    if (!firstVisit) { requestAnimationFrame(finish); return; }
+    const minShow = 950;
+    const done = () => window.setTimeout(finish, Math.max(0, minShow - performance.now()));
+    if (document.readyState === "complete") done();
+    else window.addEventListener("load", done, { once: true });
+    window.setTimeout(finish, 2300);
+  }
+
+  // Run after the site's own start-up code (header, footer, carousels) has built the page.
+  if (document.readyState === "complete") init();
+  else document.addEventListener("DOMContentLoaded", init);
+})();
