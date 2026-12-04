@@ -60,71 +60,111 @@ function mailtoUrl(subject, body, to) {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+function contactOutcome(res, result) {
+  if (!result || typeof result !== "object" || Array.isArray(result)) return "unknown";
+  const { ok, success, error } = result;
+  if ([ok, success].some(flag => flag !== undefined && typeof flag !== "boolean")) return "unknown";
+  const positive = ok === true || success === true;
+  const negative = ok === false || success === false || Boolean(error);
+  if (positive) return res.ok && !negative ? "accepted" : "unknown";
+  // A timeout, conflict or server-side failure can occur after the request was processed.
+  if (res.status === 408 || res.status === 409 || res.status >= 500) return "unknown";
+  return negative ? "rejected" : "unknown";
+}
+
 function wireContactForm() {
   const form = document.querySelector("[data-mail-form]");
-  const status = document.querySelector("[data-form-status]");
-  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
-
-  if (!form) {
-    return;
+  if (!form || typeof fetch !== "function" || typeof AbortController !== "function") return;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const status = form.querySelector("[data-form-status]");
+  const copyBtn = document.querySelector("[data-copy-message]");
+  const copyStatus = document.querySelector("[data-copy-status]");
+  if (!submitBtn || !status) return;
+  const submitLabel = submitBtn.textContent;
+  const labels = {
+    name: "Nom complet", email: "E-mail", company: "Entreprise", phone: "Téléphone",
+    industry: "Secteur", project: "Type de projet", message: "Description du besoin"
+  };
+  const fields = Object.keys(labels);
+  function readFields(data) {
+    return Object.fromEntries(fields.map(key => [key, (data.get(key) || "").trim()]));
   }
+  let inFlight = false;
+  let needsRetryConsent = false;
 
   const EDGE_URL = "https://koowuhkrnqbtpnkqkbpw.supabase.co/functions/v1/send-contact";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-
+    if (inFlight || !form.reportValidity()) return;
     const data = new FormData(form);
-    const payload = {
-      name: (data.get("name") || "").toString().trim(),
-      email: (data.get("email") || "").toString().trim(),
-      company: (data.get("company") || "").toString().trim(),
-      phone: (data.get("phone") || "").toString().trim(),
-      industry: (data.get("industry") || "").toString().trim(),
-      project: (data.get("project") || "").toString().trim(),
-      message: (data.get("message") || "").toString().trim()
-    };
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Envoi en cours...";
+    const values = readFields(data);
+    const missing = ["name", "email", "message"].find(key => !values[key]);
+    if (missing) {
+      status.textContent = `Renseignez le champ « ${labels[missing]} » avant l’envoi.`;
+      form.elements.namedItem(missing).focus();
+      return;
     }
-    if (status) {
-      status.textContent = "";
-      status.style.color = "";
-    }
+    if (needsRetryConsent && !window.confirm("La demande précédente a peut-être déjà été reçue. Voulez-vous l’envoyer de nouveau malgré le risque de doublon ?")) return;
 
+    inFlight = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Envoi en cours…";
+    status.textContent = "Envoi en cours. Attendez la réponse avant d’utiliser votre messagerie.";
+    if (copyStatus) copyStatus.textContent = "";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let outcome = "unknown";
     try {
       const res = await fetch(EDGE_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ ...values, subject: values.project || "Demande de devis", website: data.get("website") || "" }),
+        signal: controller.signal,
+        redirect: "error"
       });
-
-      const result = await res.json();
-
-      if (res.ok && result.success) {
-        if (status) {
-          status.textContent = "Message envoye avec succes. Nous vous repondrons rapidement.";
-          status.style.color = "#0f766e";
-        }
-        form.reset();
-      } else {
-        throw new Error(result.error || "Erreur inconnue");
-      }
-    } catch (err) {
-      if (status) {
-        status.textContent = "Echec de l'envoi. Veuillez reessayer.";
-        status.style.color = "#dc2626";
-      }
-      console.error(err);
+      outcome = contactOutcome(res, await res.json());
+    } catch {
+      // A lost response (including a timeout) does not mean the service did not receive the request.
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Envoyer le message";
-      }
+      clearTimeout(timeout);
+      inFlight = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    }
+
+    if (outcome === "accepted") {
+      needsRetryConsent = false;
+      status.textContent = "Votre demande a été acceptée par le service de contact.";
+      const current = new FormData(form);
+      if (fields.every(key => current.get(key) === data.get(key))) form.reset();
+      else status.textContent += " Vos modifications depuis l’envoi n’ont pas été transmises.";
+    } else if (outcome === "rejected") {
+      status.textContent = "Le service a signalé un échec. Votre saisie est conservée. Vous pouvez nous écrire par e-mail ci-dessous.";
+    } else {
+      needsRetryConsent = true;
+      status.textContent = "Envoi non confirmé : votre demande a peut-être déjà été reçue. Vérifiez avant de la renvoyer pour éviter un doublon. Votre saisie est conservée.";
     }
   });
+  form.hidden = false;
+
+  if (copyBtn && copyStatus && typeof navigator.clipboard?.writeText === "function") {
+    copyBtn.addEventListener("click", async () => {
+      const values = readFields(new FormData(form));
+      const text = fields.filter(key => values[key]).map(key => `${labels[key]} : ${values[key]}`).join("\n");
+      if (!text) {
+        copyStatus.textContent = "Aucun champ à copier. Vous pouvez rédiger votre demande dans votre messagerie.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = "Message copié. Collez-le dans votre messagerie.";
+      } catch {
+        copyStatus.textContent = "Copie indisponible. Sélectionnez et copiez le texte du formulaire manuellement.";
+      }
+    });
+    copyBtn.hidden = false;
+  }
 }
 
 function wireNewsletterForm() {

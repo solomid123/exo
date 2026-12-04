@@ -51,10 +51,13 @@
               <p class="eyebrow">Devis</p>
               <h2>Décrivez votre besoin</h2>
             </div>
-            <p>Remplissez le formulaire, nous vous répondrons rapidement.</p>
           </div>
 
-          <form data-mail-form action="javascript:void(0);">
+          <form data-mail-form method="post" hidden>
+            <label class="sr-only" aria-hidden="true">
+              Site web (laisser vide)
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
             <div class="form-row">
               <label>
                 Nom complet
@@ -113,8 +116,20 @@
             </label>
 
             <button class="btn-trillion" type="submit">Envoyer le message</button>
-            <p class="form-status" role="status" data-form-status></p>
+            <p role="status" data-form-status></p>
           </form>
+
+          <div class="contact-item">
+            <h3>Envoyer par e-mail</h3>
+            <noscript><p>Le formulaire nécessite JavaScript. Vous pouvez nous écrire directement.</p></noscript>
+            <p>Adresse projets : <strong>projets@exomaintenance.fr</strong>.</p>
+            <p>Ouvrez votre messagerie ou utilisez votre webmail. Collez ou rédigez votre demande, puis envoyez-la vous-même.</p>
+            <div>
+              <button type="button" data-copy-message hidden>Copier le message</button>
+              <a href="mailto:projets@exomaintenance.fr">Ouvrir ma messagerie</a>
+            </div>
+            <p role="status" data-copy-status></p>
+          </div>
         </article>
 
         <div class="contact-stack">

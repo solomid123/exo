@@ -301,6 +301,7 @@ body .page-main,
 }
 .page-main .form-card :is(input, select, textarea):focus { outline: 2px solid var(--primary); outline-offset: 0; }
 .page-main .form-card textarea { min-height: 8rem; }
+.page-main .form-card [hidden] { display: none; }
 .page-main .form-status:empty { display: none; }
 
 /* The blog, press hub, and related reading share the same editorial card. */
