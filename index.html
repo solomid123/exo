@@ -4,272 +4,199 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ExoMaintenance | Bureau d'étude mécanique et maintenance industrielle</title>
-    <meta
-      name="description"
-      content="ExoMaintenance : bureau d'étude mécanique, maintenance préventive, prédictive, corrective, curative et services de fiabilisation pour les industriels."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="ExoMaintenance : bureau d'étude mécanique, maintenance préventive, prédictive, corrective, curative et services de fiabilisation pour les industriels." />
+    <meta name="keywords" content="maintenance industrielle, bureau d'étude mécanique, maintenance prédictive, maintenance préventive, fiabilisation, calcul mécanique, maintenance corrective, ExoMaintenance" />
+    <meta name="author" content="ExoMaintenance" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="ExoMaintenance | Bureau d'étude mécanique & Maintenance Industrielle" />
+    <meta property="og:description" content="Études mécaniques et maintenance industrielle complète : préventive, prédictive, corrective et fiabilisation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://exomaintenance.fr" />
+    <meta property="og:image" content="https://exomaintenance.fr/assets/industrial/industrial-robotics.webp" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ExoMaintenance | Bureau d'étude & Maintenance Industrielle" />
+    <meta name="twitter:description" content="Expert en maintenance industrielle et études mécaniques." />
+    <meta name="twitter:image" content="https://exomaintenance.fr/assets/industrial/industrial-robotics.webp" />
+
+    <link rel="preload" as="image" href="assets/industrial/industrial-robotics.webp" fetchpriority="high">
+    <link rel="preload" href="assets/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
     <script src="script.js" defer></script>
+    <script src="showcase.js" defer></script>
   </head>
   <body class="page-home">
     <div data-site-header></div>
 
-    <main class="page-main">
-      <div class="bg-video-wrapper">
-        <video src="0825-copy.mp4" autoplay loop muted playsinline></video>
-      </div>
-
-      <section class="hero shell">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">ExoMaintenance · Bureau d'étude mécanique</p>
-          <h1>Études mécaniques et maintenance industrielle pour vos sites et équipements</h1>
-          <p class="lead">
-            ExoMaintenance accompagne les industriels avec une offre complète
-            alliant conception mécanique, calcul, industrialisation,
-            maintenance préventive, prédictive, corrective et curative.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-trillion" href="contact.html">Demander un devis</a>
-            <a class="btn btn-secondary" href="services.html">Voir nos services</a>
+    <main id="contenu" class="home-main">
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-width hero-inner">
+          <div class="hero-copy-new">
+            <p class="hero-kicker">Bureau d’études et interventions sur site</p>
+            <h1 id="home-title">Études mécaniques et maintenance industrielle</h1>
+            <p class="hero-lead">Du modèle 3D à la remise en service, nous accompagnons vos équipes pour fiabiliser les équipements et réduire les arrêts de production.</p>
+            <div class="hero-buttons"><a class="button ice" href="#expertises">Découvrir nos expertises</a><a class="button outline" href="contact.html">Parler de mon projet</a></div>
           </div>
-
-          <ul class="hero-notes">
-            <li>Appui bureau d'étude pour conception, rétroconception et mise en plan</li>
-            <li>Maintenance industrielle structurée sur tout le cycle de vie des équipements</li>
-            <li>Interventions et plans d'action adaptés aux contraintes de production</li>
-          </ul>
+          <figure class="motion-figure" data-motion>
+              <video id="home-robotics" src="assets/industrial/industrial-robotics.mp4" poster="assets/industrial/industrial-robotics.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Bras robotisés en fonctionnement et vue aérienne d’une installation industrielle."></video>
+              <button type="button" class="motion-toggle" aria-controls="home-robotics" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+            </figure>
         </div>
+      </section>
 
-        <div class="hero-panel" data-reveal>
-          <span class="panel-pill">Études & Maintenance</span>
-          <h2>Un partenaire technique unique pour concevoir, fiabiliser et maintenir.</h2>
-
-          <div class="panel-grid">
-            <article>
-              <strong>Études mécaniques</strong>
-              <span>CAO, plans, calcul et optimisation</span>
-            </article>
-            <article>
-              <strong>Maintenance préventive</strong>
-              <span>Plans, gammes, rondes et maintenance planifiee</span>
-            </article>
-            <article>
-              <strong>Maintenance prédictive</strong>
-              <span>Suivi d'état, diagnostic et anticipation des pannes</span>
-            </article>
-            <article>
-              <strong>Maintenance corrective</strong>
-              <span>Dépannage, remise en état et actions curatives</span>
-            </article>
+      <div class="rail-marker" aria-hidden="true"></div>
+      <nav class="section-rail" aria-label="Sur cette page">
+        <div class="rail-inner">
+          <div class="rail-links">
+            <a href="#expertises" aria-current="location">Expertises</a><a href="#solutions">Solutions</a><a href="#projets">Études de cas</a><a href="#intervention">Notre approche</a>
           </div>
+          <a class="button blue" href="contact.html">Demander un devis</a>
+        </div>
+      </nav>
 
-          <div class="scoreboard">
-            <div class="score">
-              <span>Approche</span>
-              <strong>terrain & bureau</strong>
-            </div>
-            <div class="score">
-              <span>Objectif</span>
-              <strong>disponibilité machine</strong>
-            </div>
-            <div class="score">
-              <span>Resultat</span>
-              <strong>fiabilisation durable</strong>
-            </div>
+      <section id="expertises" class="expertise-band" aria-labelledby="expertises-titre">
+        <div class="home-width band-inner">
+          <div class="section-heading"><h2 id="expertises-titre">Nos expertises</h2><a class="link-arrow-new" href="services.html">Tous les services <span aria-hidden="true">→</span></a></div>
+          <div class="expertise-grid">
+            <article class="expertise-card reveal" style="--stagger:0ms">
+              <div class="card-image"><img src="assets/design/engineering-cad.webp" alt="Vue éclatée d’un assemblage mécanique." width="900" height="506" loading="lazy"></div>
+              <div class="card-copy"><h3>Conception mécanique</h3><p>De l’avant-projet aux plans de fabrication, dimensionnez et validez vos pièces et ensembles mécaniques.</p><a class="button blue" href="service-conception.html">Explorer la conception</a></div>
+            </article>
+            <article class="expertise-card reveal" style="--stagger:55ms">
+              <div class="card-image"><img src="assets/design/engineering-planning.webp" alt="Planning des interventions préventives." width="900" height="506" loading="lazy"></div>
+              <div class="card-copy"><h3>Maintenance préventive</h3><p>Organisez vos rondes, vos contrôles et vos interventions selon les contraintes de production.</p><a class="button blue" href="service-preventive.html">Planifier la maintenance</a></div>
+            </article>
+            <article class="expertise-card reveal" style="--stagger:110ms">
+              <div class="card-image"><img src="assets/design/engineering-signals.webp" alt="Courbe de vibration d’un équipement." width="900" height="506" loading="lazy"></div>
+              <div class="card-copy"><h3>Maintenance prédictive</h3><p>Suivez l’état de vos machines et repérez les dérives avant qu’elles n’entraînent un arrêt de ligne.</p><a class="button blue" href="service-predictive.html">Anticiper les pannes</a></div>
+            </article>
+            <article class="expertise-card reveal" style="--stagger:165ms">
+              <div class="card-image"><img src="assets/design/engineering-corrective.webp" alt="Clé plate engagée sur la fixation hexagonale d’une bride." width="900" height="506" loading="lazy"></div>
+              <div class="card-copy"><h3>Maintenance corrective</h3><p>Identifiez l’origine d’une panne, remettez vos équipements en service et limitez les récidives.</p><a class="button blue" href="service-corrective.html">Préparer une intervention</a></div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="shell client-band" data-reveal>
-        <div class="client-band-head">
-          <p class="eyebrow">Dignes de confiance</p>
-          <h2>Des leaders de l'industrie s'appuient sur ExoMaintenance</h2>
-          <p>
-            Nous accompagnons au quotidien des industriels exigeants dans la 
-            conception, la fiabilisation et le maintien en conditions opérationnelles de leurs équipements essentiels.
-          </p>
-        </div>
-
-        <div class="client-marquee" aria-label="Entreprises accompagnees">
-          <div class="client-track">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Renault_2021_Text.svg" alt="Renault" class="client-logo">
-            <svg class="client-logo" viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg" aria-label="TEXELIS"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="26" fill="currentColor" letter-spacing="-0.02em">TEXELIS</text></svg>
-            <svg class="client-logo" viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" aria-label="Nemera"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="600" font-size="28" fill="currentColor" letter-spacing="-0.02em">nemera</text></svg>
-            <svg class="client-logo" viewBox="0 0 145 32" xmlns="http://www.w3.org/2000/svg" aria-label="SOVIRESO"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="25" fill="currentColor" letter-spacing="0.06em">SOVIRESO</text></svg>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" class="client-logo">
-            <svg class="client-logo" viewBox="0 0 210 32" xmlns="http://www.w3.org/2000/svg" aria-label="TE Connectivity"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="800" font-size="22" fill="currentColor">TE Connectivity</text></svg>
-            <svg class="client-logo" viewBox="0 0 90 32" xmlns="http://www.w3.org/2000/svg" aria-label="SEWS"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="800" font-size="28" fill="currentColor" letter-spacing="-0.03em">SEWS</text></svg>
-            <svg class="client-logo" viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg" aria-label="YAZAKI"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="700" font-size="25" fill="currentColor">YAZAKI</text></svg>
-            <svg class="client-logo" viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg" aria-label="SLB"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="currentColor" letter-spacing="-0.05em">SLB</text></svg>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Renault_2021_Text.svg" alt="Renault" class="client-logo">
-            <svg class="client-logo" viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg" aria-label="TEXELIS"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="26" fill="currentColor" letter-spacing="-0.02em">TEXELIS</text></svg>
-            <svg class="client-logo" viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" aria-label="Nemera"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="600" font-size="28" fill="currentColor" letter-spacing="-0.02em">nemera</text></svg>
-            <svg class="client-logo" viewBox="0 0 145 32" xmlns="http://www.w3.org/2000/svg" aria-label="SOVIRESO"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="25" fill="currentColor" letter-spacing="0.06em">SOVIRESO</text></svg>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" class="client-logo">
-            <svg class="client-logo" viewBox="0 0 210 32" xmlns="http://www.w3.org/2000/svg" aria-label="TE Connectivity"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="800" font-size="22" fill="currentColor">TE Connectivity</text></svg>
-            <svg class="client-logo" viewBox="0 0 90 32" xmlns="http://www.w3.org/2000/svg" aria-label="SEWS"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="800" font-size="28" fill="currentColor" letter-spacing="-0.03em">SEWS</text></svg>
-            <svg class="client-logo" viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg" aria-label="YAZAKI"><text x="0" y="24" font-family="'Manrope', sans-serif" font-weight="700" font-size="25" fill="currentColor">YAZAKI</text></svg>
-            <svg class="client-logo" viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg" aria-label="SLB"><text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="30" fill="currentColor" letter-spacing="-0.05em">SLB</text></svg>
+      <section id="solutions" class="solution-band" aria-labelledby="solutions-titre">
+        <div class="home-width band-inner">
+          <h2 id="solutions-titre">Quelle solution pour votre installation&nbsp;?</h2>
+          <div class="solution-tabs" role="tablist" aria-label="Domaines d’intervention">
+              <button type="button" role="tab" id="tab-etudes" aria-controls="panel-etudes" aria-selected="true" tabindex="0">Bureau d’études</button>
+              <button type="button" role="tab" id="tab-maintenance" aria-controls="panel-maintenance" aria-selected="false" tabindex="-1">Maintenance</button>
+              <button type="button" role="tab" id="tab-secteurs" aria-controls="panel-secteurs" aria-selected="false" tabindex="-1">Secteurs industriels</button>
+          </div>
+          <div class="solution-layout">
+            <div class="solution-choices">
+              <div class="solution-panel" id="panel-etudes" data-panel role="tabpanel" aria-labelledby="tab-etudes">
+                <details name="solutions-etudes" data-photo="assets/industrial/mechanical-design.webp" data-alt="Plan coté et deux modèles CAO d’un ensemble mécanique.">
+                  <summary>Conception mécanique</summary>
+                  <div class="solution-answer"><p>Des modèles CAO 3D et des plans de définition adaptés à vos contraintes d’assemblage et de fabrication.</p><a href="service-conception.html">Découvrir la conception <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-etudes" data-photo="assets/industrial/finite-element-models.webp" data-alt="Maillage d’un carter et simulation des contraintes sur un frein à disque." open>
+                  <summary>Calcul et validation</summary>
+                  <div class="solution-answer"><p>Vérifiez la tenue de vos pièces sous charge et comparez les options de dimensionnement avant fabrication.</p><a href="service-calcul.html">Voir les études de calcul <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-etudes" data-photo="assets/industrial/industrial-installations.webp" data-alt="Usine de process, cellule de fabrication et assemblage de machines en atelier.">
+                  <summary>Industrialisation</summary>
+                  <div class="solution-answer"><p>Préparez les dossiers de fabrication et optimisez l’accès aux composants pour les interventions en atelier.</p><a href="service-fiabilisation.html">Préparer l’industrialisation <span aria-hidden="true">→</span></a></div>
+                </details>
+              </div>
+              <div class="solution-panel" id="panel-maintenance" data-panel role="tabpanel" aria-labelledby="tab-maintenance" hidden>
+                <details name="solutions-maintenance" data-photo="assets/industrial/plant-utilities.webp" data-alt="Chaufferie, armoires de commande et réseau de pompes et de tuyauteries." open>
+                  <summary>Prévenir les arrêts</summary>
+                  <div class="solution-answer"><p>Planifiez les rondes, les contrôles et les interventions pendant les créneaux disponibles de vos lignes.</p><a href="service-preventive.html">Organiser la maintenance <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-maintenance" data-photo="assets/industrial/vibration-monitoring.webp" data-alt="Mesure vibratoire sur site, spectre de fréquences et tableau de suivi de l’état des machines.">
+                  <summary>Surveiller les équipements</summary>
+                  <div class="solution-answer"><p>Suivez les vibrations et les signaux faibles pour identifier les dérives et intervenir au bon moment.</p><a href="service-predictive.html">Explorer la maintenance prédictive <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-maintenance" data-photo="assets/industrial/equipment-overhaul.webp" data-alt="Bloc moteur démonté, poste automatisé et équipements de production.">
+                  <summary>Remettre en service</summary>
+                  <div class="solution-answer"><p>Diagnostiquez le dysfonctionnement, réparez l’équipement et traitez la cause de la panne.</p><a href="service-corrective.html">Préparer l’intervention <span aria-hidden="true">→</span></a></div>
+                </details>
+              </div>
+              <div class="solution-panel" id="panel-secteurs" data-panel role="tabpanel" aria-labelledby="tab-secteurs" hidden>
+                <details name="solutions-secteurs" data-photo="assets/industrial/automated-lines.webp" data-alt="Ligne d’embouteillage, convoyage automatisé et robots d’assemblage." open>
+                  <summary>Lignes de production</summary>
+                  <div class="solution-answer"><p>Fiabilisez les postes et leurs interfaces pour maintenir la cadence de vos installations.</p><a href="secteur-lignes.html">Explorer les lignes de production <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-secteurs" data-photo="assets/industrial/special-machines.webp" data-alt="Machines-outils, bras robotisés sur des cartes électroniques et centre d’usinage.">
+                  <summary>Machines spéciales</summary>
+                  <div class="solution-answer"><p>Adaptez les mécanismes sur mesure aux contraintes de fonctionnement et de maintenance.</p><a href="secteur-machines.html">Découvrir les machines spéciales <span aria-hidden="true">→</span></a></div>
+                </details>
+                <details name="solutions-secteurs" data-photo="assets/field/machine-tool.webp" data-alt="Centre d’usinage à commande numérique dans un atelier.">
+                  <summary>Équipements industriels</summary>
+                  <div class="solution-answer"><p>Prolongez la durée de vie des machines critiques par le diagnostic, la remise en état et la modernisation.</p><a href="secteur-equipements.html">Voir les équipements <span aria-hidden="true">→</span></a></div>
+                </details>
+              </div>
+            </div>
+            <figure class="solution-frame" data-family="etudes">
+              <div class="solution-photo"><img src="assets/industrial/finite-element-models.webp" alt="Maillage d’un carter et simulation des contraintes sur un frein à disque." width="1400" height="1400" loading="lazy"></div>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section class="shell metric-strip">
-        <article class="metric-card" data-reveal>
-          <strong>BE</strong>
-          <span>conception, calcul et mise en plan</span>
-        </article>
-        <article class="metric-card" data-reveal>
-          <strong>PREV</strong>
-          <span>maintenance préventive structurée</span>
-        </article>
-        <article class="metric-card" data-reveal>
-          <strong>PRED</strong>
-          <span>maintenance prédictive et surveillance d'état</span>
-        </article>
-        <article class="metric-card" data-reveal>
-          <strong>CORR</strong>
-          <span>maintenance corrective et curative</span>
-        </article>
-      </section>
-
-      <section class="shell">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">À propos</p>
-            <h2>Une offre claire pour les besoins mécanique et maintenance</h2>
-          </div>
-          <p>
-            ExoMaintenance reunit l'expertise bureau d'étude et la logique de
-            maintenance industrielle afin de limiter les arrêts, fiabiliser les
-            équipements et accélérer les prises de decision.
-          </p>
-        </div>
-
-        <div class="card-grid card-grid-4">
-          <article class="info-card" data-reveal>
-            <h3>Pilotage fluide</h3>
-            <p>
-              Un interlocuteur technique capable de dialoguer avec la
-              production, la maintenance et le bureau d'étude.
-            </p>
+      <section id="projets" class="stories" aria-labelledby="stories-title" aria-roledescription="carrousel">
+        <div class="home-width section-heading"><h2 id="stories-title">Études de cas</h2><a class="link-arrow-new" href="projects.html">Tous les projets <span aria-hidden="true">→</span></a></div>
+        <div class="story-track" id="case-stories" tabindex="0" aria-label="Parcourir les études de cas">
+          <article class="story" data-story role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
+            <div class="story-copy"><p class="story-kind">Conception &amp; fiabilisation</p><h3>Remettre une presse industrielle en service</h3><p>Des ruptures répétées immobilisaient un mécanisme de verrouillage. Notre bureau d’études a analysé les défaillances et repris la conception de l’ensemble.</p><a class="button blue" href="projet-reprise.html">Lire l’étude de cas</a></div>
+            <div class="story-art"><img src="assets/industrial/structural-analysis.webp" alt="Résultats de simulation par éléments finis sur une structure et ses composants." width="1200" height="1200" loading="lazy"></div>
           </article>
-          <article class="info-card" data-reveal>
-            <h3>Vision complète</h3>
-            <p>
-              Nous traitons à la fois la conception mécanique et le maintien en
-              condition opérationnelle des installations.
-            </p>
-          </article>
-          <article class="info-card" data-reveal>
-            <h3>Réactivité terrain</h3>
-            <p>
-              Priorisation des pannes, plans d'actions et interventions
-              correctives adaptés aux urgences d'exploitation.
-            </p>
-          </article>
-          <article class="info-card" data-reveal>
-            <h3>Fiabilisation durable</h3>
-            <p>
-              Les corrections ne s'arrêtent pas au dépannage : nous recherchons
-              les causes racines et les améliorations durables.
-            </p>
+          <article class="story" data-story role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
+            <div class="story-copy"><p class="story-kind">Maintenance préventive</p><h3>Structurer le plan de maintenance d’un site</h3><p>Du recensement des équipements aux gammes illustrées, découvrez comment les équipes ont organisé leurs interventions et réduit les appels d’urgence.</p><a class="button blue" href="projet-plan-maintenance.html">Lire l’étude de cas</a></div>
+            <div class="story-art"><img src="assets/industrial/inspection.webp" alt="Inspection d’un mécanisme et interventions sur un site de production." width="1200" height="1200" loading="lazy"></div>
           </article>
         </div>
+        <div class="home-width story-controls" hidden>
+          <button type="button" data-story-prev aria-label="Étude de cas précédente" aria-controls="case-stories"><span aria-hidden="true">←</span></button>
+          <button type="button" data-story-next aria-label="Étude de cas suivante" aria-controls="case-stories"><span aria-hidden="true">→</span></button>
+          <button type="button" class="story-play" data-story-play aria-label="Lancer le défilement des études de cas" aria-controls="case-stories"><span class="play-symbol" aria-hidden="true"></span></button>
+        </div>
+        <p class="sr-only" data-story-status aria-live="polite"></p>
       </section>
 
-      <section class="shell split-section">
-        <div class="stacked-panel" data-reveal>
-          <p class="eyebrow">Méthodologie</p>
-          <h2>Une approche commune pour l'etude, l'intervention et la fiabilisation</h2>
-          <p>
-            Nous travaillons aussi bien sur les sujets d'ingénierie mécanique
-            que sur les enjeux de maintenance industrielle, avec une logique de
-            résultat mesurable.
-          </p>
-
-          <div class="sector-list">
-            <article>
-              <strong>Diagnostic</strong>
-              <span>État des lieux, criticité, priorités et comprehension des causes</span>
-            </article>
-            <article>
-              <strong>Planification</strong>
-              <span>Préparation des actions préventives, prédictives ou correctives</span>
-            </article>
-            <article>
-              <strong>Exécution</strong>
-              <span>Interventions, modifications et remises en etat ciblées</span>
-            </article>
-            <article>
-              <strong>Amélioration</strong>
-              <span>Retour d'experience, fiabilisation et réduction durable des arrêts</span>
-            </article>
+      <section id="intervention" class="method-band" aria-labelledby="intervention-titre">
+        <div class="home-width band-inner">
+          <div class="section-heading"><h2 id="intervention-titre">Du bureau d’études à l’atelier</h2><a class="link-arrow-new" href="about.html">Notre approche <span aria-hidden="true">→</span></a></div>
+          <div class="method-layout">
+            <div class="method-copy">
+              <ol class="method-steps">
+                <li><h3>Cadrage</h3><p>Analyser les besoins, les équipements critiques et vos objectifs de disponibilité.</p></li>
+                <li><h3>Planification et exécution</h3><p>Préparer les études, les gammes ou les modifications, puis intervenir sur les équipements.</p></li>
+                <li><h3>Contrôle</h3><p>Vérifier les livrables et valider le fonctionnement des installations avec vos équipes.</p></li>
+                <li><h3>Livraison et suivi</h3><p>Restituer les résultats et définir les actions de fiabilisation dans la durée.</p></li>
+              </ol>
+              <a class="method-article" href="blog-maintenance-predictive-par-ultrasons.html">Détecter les premiers signes de panne grâce aux ultrasons <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="motion-figure" data-motion>
+              <video id="home-production" src="assets/industrial/production.mp4" poster="assets/industrial/production.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Véhicule en coupe, atelier de fabrication et ligne d’embouteillage."></video>
+              <button type="button" class="motion-toggle" aria-controls="home-production" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+            </figure>
           </div>
         </div>
-
-        <div class="process-list">
-          <article class="process-step" data-reveal>
-            <span class="step-number">1</span>
-            <div>
-              <h3>Cadrage</h3>
-              <p>
-                Analyse du besoin, des équipements critiques et des objectifs de
-                performance ou de disponibilité.
-              </p>
-            </div>
-          </article>
-          <article class="process-step" data-reveal>
-            <span class="step-number">2</span>
-            <div>
-              <h3>Production</h3>
-              <p>
-                Études, plans, gammes ou interventions avec pilotage technique
-                et coordination des priorités.
-              </p>
-            </div>
-          </article>
-          <article class="process-step" data-reveal>
-            <span class="step-number">3</span>
-            <div>
-              <h3>Contrôle</h3>
-              <p>
-                Verification des livrables, controle du résultat et validation
-                du bon fonctionnement apres intervention.
-              </p>
-            </div>
-          </article>
-          <article class="process-step" data-reveal>
-            <span class="step-number">4</span>
-            <div>
-              <h3>Livraison</h3>
-              <p>
-                Restitution, recommandations et plan d'amélioration continue
-                pour inscrire l'action dans la durée.
-              </p>
-            </div>
-          </article>
-        </div>
       </section>
-
-      <section class="shell cta-band" data-reveal>
-        <div>
-          <p class="eyebrow">Échangeons</p>
-          <h2>Prêts à fiabiliser vos équipements industriels ?</h2>
-          <p>
-            Parlez-nous de vos objectifs de production, de vos défaillances récurrentes 
-            ou de vos projets de conception pour une étude technique immédiate.
-          </p>
-        </div>
-        <a class="btn-trillion" href="contact.html">Demander un devis</a>
+      <section class="partner-strip home-width" id="clients" aria-labelledby="clients-title">
+        <h2 id="clients-title">Ils nous font confiance</h2>
+        <ul class="client-logos" aria-label="Références industrielles">
+          <li><img src="assets/clients/renault.png" alt="Renault" width="177" height="231" loading="lazy"></li>
+          <li><img src="assets/clients/texelis.png" alt="Texelis" width="546" height="157" loading="lazy"></li>
+          <li><img src="assets/clients/nemera.png" alt="Nemera" width="546" height="140" loading="lazy"></li>
+          <li><img src="assets/clients/soveriso.png" alt="SOVERISO" width="546" height="195" loading="lazy"></li>
+          <li><img src="assets/clients/coca-cola.png" alt="Coca-Cola" width="546" height="176" loading="lazy"></li>
+          <li><img src="assets/clients/te-connectivity.png" alt="TE Connectivity" width="546" height="208" loading="lazy"></li>
+          <li><img src="assets/clients/sews.png" alt="SEWS – Sumitomo Electric Wiring Systems" width="263" height="43" loading="lazy"></li>
+          <li><img src="assets/clients/yazaki.png" alt="Yazaki" width="546" height="81" loading="lazy"></li>
+          <li><img src="assets/clients/slb.png" alt="SLB" width="381" height="231" loading="lazy"></li>
+        </ul>
       </section>
+      <section class="home-contact"><div class="home-width"><h2>Parlons de votre projet industriel</h2><a class="button ice" href="contact.html">Demander un devis</a></div></section>
     </main>
 
     <div data-site-footer></div>

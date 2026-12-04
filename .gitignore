@@ -4,3 +4,13 @@ tmp-replace.js
 update-css.js
 append.js
 generate-blog.js
+test-dalle.js
+test-flux*.js
+
+.env
+.env.*
+!.env.example
+node_modules/
+.vscode/
+devserver.log
+devserver.err

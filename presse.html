@@ -5,292 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Presse | ExoMaintenance</title>
     <meta name="description" content="Espace médias et derniers communiqués de presse d'ExoMaintenance — communiqués, mentions média et ressources presse." />
-    <!-- Fonts and CSS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <meta name="keywords" content="presse ExoMaintenance, communiqué maintenance, maintenance prédictive, certification ISO, Schneider Electric, ExoMaintenance" />
+    <meta name="author" content="ExoMaintenance" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Presse | ExoMaintenance - Communiqués & Médias" />
+    <meta property="og:description" content="Communiqués de presse, partenariats et mentions médias autour de la maintenance industrielle et prédictive." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://exomaintenance.fr/presse.html" />
+    <meta property="og:image" content="https://exomaintenance.fr/assets/blog/iot-hero.png" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Presse | ExoMaintenance" />
+    <meta name="twitter:description" content="Espace médias et communiqués ExoMaintenance." />
+    <meta name="twitter:image" content="https://exomaintenance.fr/assets/blog/iot-hero.png" />
+
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="interior.css" />
     <script src="script.js" defer></script>
-    <style>
-      .blog-index-hero {
-        text-align: center;
-        padding: 8rem 1rem 4rem;
-      }
-      .blog-index-hero h1 {
-        font-family: var(--font-display);
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        letter-spacing: -0.04em;
-        margin-bottom: 1.5rem;
-      }
-      .blog-index-hero p {
-        font-size: 1.2rem;
-        color: var(--ink-soft);
-        max-width: 600px;
-        margin: 0 auto;
-        line-height: 1.6;
-      }
-
-      /* ── Section Heading ── */
-      .press-section-title {
-        max-width: 1200px;
-        margin: 0 auto 2rem;
-        padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-        position: relative;
-        padding-bottom: 0.8rem;
-      }
-      .press-section-title::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: clamp(1.25rem, 5vw, 2.5rem);
-        width: 40px;
-        height: 3px;
-        background: red;
-      }
-
-      /* ── Cards Grid ── */
-      .related-section {
-        max-width: 1200px;
-        margin: 0 auto 4rem;
-        padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-      }
-      .related-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 2rem;
-      }
-      .related-card {
-        background: var(--surface);
-        border-radius: var(--radius-xl);
-        overflow: hidden;
-        border: 1px solid var(--line);
-        transition: transform var(--transition), box-shadow var(--transition);
-        display: flex;
-        flex-direction: column;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-      }
-      .related-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-      }
-      .related-img {
-        width: 100%;
-        height: 240px;
-        object-fit: cover;
-      }
-      .related-content {
-        padding: 2.5rem 2rem;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-      }
-      .related-content .press-date {
-        font-size: 0.82rem;
-        color: var(--ink-soft);
-        font-weight: 500;
-        margin-bottom: 0.6rem;
-        letter-spacing: 0.02em;
-      }
-      .related-content p.eyebrow {
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        font-weight: 800;
-        color: red;
-        margin-bottom: 0.8rem;
-      }
-      .related-content h3 {
-        font-family: var(--font-display);
-        font-size: 1.4rem;
-        line-height: 1.25;
-        margin-bottom: 1rem;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-      }
-      .related-content p.excerpt {
-        color: var(--ink-soft);
-        font-size: 1.05rem;
-        line-height: 1.6;
-        margin-bottom: 2rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .related-content .read-more {
-        margin-top: auto;
-        font-weight: 700;
-        font-size: 0.95rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        color: var(--ink);
-      }
-      .related-content .read-more::after {
-        content: "→";
-        transition: transform 0.2s ease;
-      }
-      .related-card:hover .read-more::after {
-        transform: translateX(5px);
-      }
-
-      /* ── Featured press card (full-width top) ── */
-      .press-featured {
-        max-width: 1200px;
-        margin: 0 auto 4rem;
-        padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-      }
-      .press-featured-card {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        background: var(--surface);
-        border-radius: var(--radius-xl);
-        overflow: hidden;
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        transition: transform var(--transition), box-shadow var(--transition);
-      }
-      .press-featured-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-      }
-      .press-featured-card img {
-        width: 100%;
-        height: 100%;
-        min-height: 360px;
-        object-fit: cover;
-      }
-      .press-featured-body {
-        padding: 3rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .press-featured-body p.eyebrow {
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        font-weight: 800;
-        color: red;
-        margin-bottom: 0.5rem;
-      }
-      .press-featured-body .press-date {
-        font-size: 0.85rem;
-        color: var(--ink-soft);
-        font-weight: 500;
-        margin-bottom: 1rem;
-      }
-      .press-featured-body h2 {
-        font-family: var(--font-display);
-        font-size: clamp(1.6rem, 3vw, 2rem);
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        margin-bottom: 1.2rem;
-        color: var(--ink);
-      }
-      .press-featured-body p.excerpt {
-        color: var(--ink-soft);
-        font-size: 1.1rem;
-        line-height: 1.65;
-        margin-bottom: 2rem;
-      }
-      .press-featured-body .read-more {
-        font-weight: 700;
-        font-size: 0.95rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        color: var(--ink);
-      }
-      .press-featured-body .read-more::after {
-        content: "→";
-        transition: transform 0.2s ease;
-      }
-      .press-featured-card:hover .read-more::after {
-        transform: translateX(5px);
-      }
-      @media (max-width: 768px) {
-        .press-featured-card {
-          grid-template-columns: 1fr;
-        }
-        .press-featured-card img {
-          min-height: 220px;
-        }
-      }
-
-      /* ── Contact presse bar ── */
-      .press-contact {
-        max-width: 1200px;
-        margin: 0 auto 6rem;
-        padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-      }
-      .press-contact-inner {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-xl);
-        padding: 3rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2rem;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-      }
-      .press-contact-text h3 {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-        color: var(--ink);
-      }
-      .press-contact-text p {
-        color: var(--ink-soft);
-        font-size: 1.05rem;
-        line-height: 1.5;
-      }
-      .press-contact-inner .btn {
-        background: red;
-        color: #fff;
-        padding: 1rem 2.5rem;
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 1rem;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-      .press-contact-inner .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(220,38,38,0.3);
-      }
-      @media (max-width: 640px) {
-        .press-contact-inner {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-    </style>
-  </head>
+</head>
   <body class="page-presse">
     <div data-site-header></div>
     
     <main class="page-main">
       <section class="blog-index-hero" data-reveal>
-        <p class="eyebrow" style="color: red; font-weight:800; text-transform:uppercase; margin-bottom: 1rem;">Médias & Actualités</p>
-        <h1>Espace Presse</h1>
-        <p>Retrouvez nos derniers communiqués, mentions dans les médias et ressources téléchargeables pour les journalistés et partenaires.</p>
+        <div class="feature-copy">
+          <p class="eyebrow">Médias & Actualités</p>
+          <h1>Espace Presse</h1>
+          <p>Retrouvez nos derniers communiqués, nos mentions dans les médias et les ressources à demander à notre service de presse.</p>
+        </div>
+        <img class="feature-image" src="assets/industrial/fieldwork.webp" alt="" />
       </section>
 
       <!-- ═══ Featured Press Release ═══ -->
       <div class="press-featured" data-reveal>
         <a href="presse-plateforme-predictive.html" class="press-featured-card">
-          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80" alt="ExoMaintenance Platform Launch">
+          <img src="assets/industrial/monitoring-dashboard.webp" alt="Tableau de suivi des vibrations, de la température et de la pression." width="1030" height="752" loading="lazy">
           <div class="press-featured-body">
             <p class="eyebrow">Communiqué de Presse</p>
             <span class="press-date">8 avril 2026</span>
@@ -307,7 +59,7 @@
         <div class="related-grid">
 
           <a href="presse-schneider-electric.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80" alt="IoT Integration">
+            <img class="related-img" src="assets/industrial/structural-analysis.webp" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Communiqué</p>
               <span class="press-date">22 mars 2026</span>
@@ -318,7 +70,7 @@
           </a>
 
           <a href="presse-certification-iso.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80" alt="Certification ISO">
+            <img class="related-img" src="assets/industrial/equipment-overhaul.webp" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Communiqué</p>
               <span class="press-date">14 février 2026</span>
@@ -329,7 +81,7 @@
           </a>
 
           <a href="presse-bureau-toulouse.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?auto=format&fit=crop&q=80" alt="Expansion">
+            <img class="related-img" src="assets/industrial/drawing-detail.webp" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Communiqué</p>
               <span class="press-date">9 janvier 2026</span>
@@ -348,7 +100,7 @@
         <div class="related-grid">
 
           <a href="blog-roi-maintenance-conditionnelle.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80" alt="L'usine Nouvelle">
+            <img class="related-img" src="assets/industrial/instrumentation.webp" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">L'Usine Nouvelle</p>
               <span class="press-date">mars 2026</span>
@@ -359,7 +111,7 @@
           </a>
 
           <a href="blog-iot-environnements-difficiles.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80" alt="Forbes">
+            <img class="related-img" src="assets/blog/iot-atex.jpg" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Forbes France</p>
               <span class="press-date">février 2026</span>
@@ -370,7 +122,7 @@
           </a>
 
           <a href="blog-analyse-huiles-double-vie-reducteurs-industriels.html" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80" alt="Industrie & Technologies">
+            <img class="related-img" src="assets/blog/analyse-huiles-double-vie-reducteurs-industriels-hero.jpg" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Industrie & Technologies</p>
               <span class="press-date">décembre 2025</span>
@@ -388,33 +140,33 @@
       <section class="related-section" data-reveal>
         <div class="related-grid">
 
-          <a href="#" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80" alt="Dossier de Presse">
+          <a href="mailto:presse@exomaintenance.fr?subject=Demande%20du%20dossier%20de%20presse%202026" class="related-card">
+            <img class="related-img" src="assets/industrial/mechanical-design.webp" alt="" loading="lazy">
             <div class="related-content">
-              <p class="eyebrow">Téléchargement</p>
+              <p class="eyebrow">Ressource média</p>
               <h3>Dossier de Presse 2026</h3>
               <p class="excerpt">Kit complet incluant la présentation d'ExoMaintenance, les biographies des fondateurs, les logos HD et les chiffres clés.</p>
-              <span class="read-more">Télécharger le PDF</span>
+              <span class="read-more">Demander le dossier par e-mail</span>
             </div>
           </a>
 
-          <a href="#" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80" alt="Banque d'images">
+          <a href="mailto:presse@exomaintenance.fr?subject=Demande%20de%20photos%20haute%20r%C3%A9solution" class="related-card">
+            <img class="related-img" src="assets/field/assembly-floor.webp" alt="" loading="lazy">
             <div class="related-content">
-              <p class="eyebrow">Téléchargement</p>
+              <p class="eyebrow">Photothèque</p>
               <h3>Banque d'Images HD</h3>
               <p class="excerpt">Photos haute résolution de nos équipements, équipes terrain et interventions pour vos publications éditoriales.</p>
-              <span class="read-more">Accéder à la galerie</span>
+              <span class="read-more">Demander des photos par e-mail</span>
             </div>
           </a>
 
-          <a href="#" class="related-card">
-            <img class="related-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80" alt="Chiffres clés">
+          <a href="mailto:presse@exomaintenance.fr?subject=Demande%20de%20l%27infographie%20ExoMaintenance%202026" class="related-card">
+            <img class="related-img" src="assets/industrial/production.webp" alt="" loading="lazy">
             <div class="related-content">
               <p class="eyebrow">Infographie</p>
               <h3>ExoMaintenance en Chiffres — 2026</h3>
-              <p class="excerpt">Infographie téléchargeable présentant nos réalisations, la croissance de nos activités et les secteurs industriels couverts.</p>
-              <span class="read-more">Télécharger l'infographie</span>
+              <p class="excerpt">L'infographie présente nos réalisations, la croissance de nos activités et les secteurs industriels couverts.</p>
+              <span class="read-more">Demander l'infographie par e-mail</span>
             </div>
           </a>
 

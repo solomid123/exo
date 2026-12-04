@@ -4,30 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | ExoMaintenance</title>
-    <meta
-      name="description"
-      content="Contactez ExoMaintenance pour vos besoins en étude mécanique et maintenance industrielle préventive, prédictive, corrective ou curative."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="Contactez ExoMaintenance pour vos besoins en étude mécanique et maintenance industrielle préventive, prédictive, corrective ou curative." />
+    <meta name="keywords" content="contact maintenance industrielle, bureau d'étude mécanique, devis étude mécanique, maintenance prédictive, ExoMaintenance" />
+    <meta name="author" content="ExoMaintenance" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Contact | ExoMaintenance - Bureau d'étude & Maintenance" />
+    <meta property="og:description" content="Contactez nos experts pour une étude mécanique, un diagnostic de maintenance ou une demande de devis." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://exomaintenance.fr/contact.html" />
+    <meta property="og:image" content="https://exomaintenance.fr/assets/blog/iot-hero.png" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact | ExoMaintenance" />
+    <meta name="twitter:description" content="Demandez un devis ou un diagnostic technique." />
+    <meta name="twitter:image" content="https://exomaintenance.fr/assets/blog/iot-hero.png" />
+
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="interior.css" />
     <script src="script.js" defer></script>
-  </head>
+</head>
   <body class="page-contact">
     <div data-site-header></div>
 
     <main class="page-main">
       <section class="shell page-hero" data-reveal>
-        <p class="eyebrow">Contact</p>
-        <h1>Mettez l'expertise ExoMaintenance au service de votre production</h1>
-        <p>
-          Contactez-nous pour toute demande d'étude mécanique, d'intervention sur site ou 
-          de diagnostic de fiabilisation de vos équipements industriels.
-        </p>
+        <div class="feature-copy">
+          <p class="eyebrow">Contact</p>
+          <h1>Mettez l'expertise ExoMaintenance au service de votre production</h1>
+          <p>
+            Contactez-nous pour toute demande d'étude mécanique, d'intervention sur site ou
+            de diagnostic de fiabilisation de vos équipements industriels.
+          </p>
+        </div>
+        <img class="feature-image" src="assets/industrial/fieldwork.webp" alt="" />
       </section>
 
       <section class="shell contact-layout">
@@ -99,7 +111,7 @@
             </label>
 
             <button class="btn-trillion" type="submit">Envoyer le message</button>
-            <p class="form-status" data-form-status></p>
+            <p class="form-status" role="status" data-form-status></p>
           </form>
         </article>
 

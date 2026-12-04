@@ -4,31 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>À propos | ExoMaintenance</title>
-    <meta
-      name="description"
-      content="Découvrez ExoMaintenance : bureau d'étude mécanique et maintenance industrielle pour la prevention, la prediction, la correction et la fiabilisation."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="Découvrez ExoMaintenance : bureau d'étude mécanique et maintenance industrielle pour la prevention, la prediction, la correction et la fiabilisation." />
+    <meta name="keywords" content="maintenance industrielle, bureau d'étude mécanique, maintenance prédictive, maintenance préventive, fiabilisation, ExoMaintenance" />
+    <meta name="author" content="ExoMaintenance" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="À propos d'ExoMaintenance - Études Mécaniques & Maintenance Industrielle" />
+    <meta property="og:description" content="Un bureau d'étude mécanique qui intègre la maintenance industrielle pour concevoir, fiabiliser et maintenir vos équipements." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://exomaintenance.fr/about.html" />
+    <meta property="og:image" content="https://exomaintenance.fr/assets/blog/iot-hero.png" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="À propos | ExoMaintenance" />
+    <meta name="twitter:description" content="Bureau d'étude mécanique et maintenance industrielle." />
+
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="interior.css" />
     <script src="script.js" defer></script>
-  </head>
+</head>
   <body class="page-about">
     <div data-site-header></div>
 
     <main class="page-main">
       <section class="shell page-hero" data-reveal>
-        <p class="eyebrow">À propos</p>
-        <h1>Un bureau d'étude mécanique qui intègre aussi la maintenance industrielle</h1>
-        <p>
-          ExoMaintenance se positionne comme un partenaire technique capable de
-          traiter à la fois les sujets d'études mécaniques et les enjeux de
-          maintenance industrielle sur le terrain.
-        </p>
+        <div class="feature-copy">
+          <p class="eyebrow">À propos</p>
+          <h1>Un bureau d'étude mécanique qui intègre aussi la maintenance industrielle</h1>
+          <p>
+            ExoMaintenance se positionne comme un partenaire technique capable de
+            traiter à la fois les sujets d'études mécaniques et les enjeux de
+            maintenance industrielle sur le terrain.
+          </p>
+        </div>
+        <figure class="motion-figure" data-motion>
+          <video id="about-fieldwork" src="assets/industrial/fieldwork.mp4" poster="assets/industrial/fieldwork.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Interventions sur un véhicule, dans un parc éolien et en atelier."></video>
+          <button type="button" class="motion-toggle" aria-controls="about-fieldwork" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+        </figure>
       </section>
 
       <section class="shell story-grid">

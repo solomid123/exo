@@ -5,19 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conception CAO & modélisation 3D | ExoMaintenance</title>
     <meta name="description" content="Expertise en conception mécanique 3D, SolidWorks, CATIA, rétro-ingénierie et préparation de plans par ExoMaintenance." />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="interior.css" />
     <script src="script.js" defer></script>
+    <script src="assets/design/interior-motion.js" defer></script>
   </head>
-  <body class="page-detail">
+  <body class="page-detail page-cad">
     <div data-site-header></div>
 
     <main class="page-main">
-      <section class="detail-hero" data-reveal>
-        <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1200&q=80" alt="Conception CAO" />
-        <div class="detail-hero-content">
-          <p class="eyebrow">Service Bureau d'étude</p>
-          <h1>Conception CAO & modélisation 3D</h1>
+      <section class="cad-intro" aria-labelledby="cad-title">
+        <div class="cad-intro-inner">
+          <div class="cad-lead">
+            <a class="cad-breadcrumb" href="services.html">Services</a>
+            <p class="cad-kicker">Bureau d'études mécaniques</p>
+            <h1 id="cad-title">Conception CAO <span>&amp; modélisation 3D</span></h1>
+            <p>De la pièce physique au modèle prêt à fabriquer, concevez des ensembles mécaniques adaptés aux contraintes de votre atelier.</p>
+            <div class="cad-actions">
+              <a class="btn-trillion" href="contact.html">Parler à un concepteur</a>
+              <a class="cad-text-link" href="#expertises-cao">Explorer les expertises <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <figure class="motion-figure" data-motion>
+              <video id="cad-workshop" src="assets/industrial/cad-workshop.mp4" poster="assets/industrial/cad-workshop.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Dessin sur AutoCAD, construction d’un modèle 3D et travail sur machine-outil."></video>
+              <button type="button" class="motion-toggle" aria-controls="cad-workshop" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+            </figure>
+        </div>
+      </section>
+
+      <section class="shell cad-expertise" id="expertises-cao" aria-labelledby="cad-expertise-title">
+        <div class="cad-section-heading">
+          <p class="cad-kicker">Expertises couvertes</p>
+          <h2 id="cad-expertise-title">De la géométrie au plan de fabrication</h2>
+        </div>
+        <div class="cad-explorer" data-cad-explorer>
+          <div class="cad-choices">
+            <details open data-cad-src="assets/industrial/mechanical-design.webp" data-alt="Plan coté et deux modèles CAO d’un ensemble mécanique.">
+              <summary>Modélisation 3D paramétrique</summary>
+              <p>Pièces, sous-ensembles et machines complètes. Chaque modèle intègre les contraintes de fabrication et de maintenabilité.</p>
+            </details>
+            <details data-cad-src="assets/industrial/equipment-overhaul.webp" data-alt="Bloc moteur démonté, poste automatisé et équipements de production.">
+              <summary>Rétro-ingénierie</summary>
+              <p>Amélioration ou recréation de pièces existantes obsolètes à partir de leur géométrie physique.</p>
+            </details>
+            <details data-cad-src="assets/industrial/drawing-detail.webp" data-alt="Détail coté du plan mécanique en vue de face.">
+              <summary>Mise en plan</summary>
+              <p>Plans de définition conformes aux normes ISO, avec tolérancement et cotation fonctionnelle.</p>
+            </details>
+            <details data-cad-src="assets/industrial/structural-analysis.webp" data-alt="Résultats de simulation par éléments finis sur une structure et ses composants.">
+              <summary>Revue de conception</summary>
+              <p>Audits techniques de vos modèles pour identifier les fragilités et orienter les choix de conception.</p>
+            </details>
+          </div>
+          <div class="cad-example" data-cad-example>
+            <img src="assets/industrial/mechanical-design.webp" alt="Plan coté et deux modèles CAO d’un ensemble mécanique." width="1200" height="1200" loading="lazy">
+          </div>
         </div>
       </section>
 
@@ -31,13 +73,6 @@
             Que vous partiez d'une feuille blanche, d'un cahier des charges strict, ou d'une pièce physique nécessitant de la rétro-ingénierie, notre bureau d'étude intégré produit des modèles fiables prêts a être usinés ou assemblés.
           </p>
 
-          <h2>Expertises couvertes</h2>
-          <ul class="bullet-list">
-            <li><strong>Modélisation 3D paramétrique :</strong> Pièces, sous-ensembles et machines complètes.</li>
-            <li><strong>Rétro-ingénierie :</strong> Amélioration ou recréation de pièces existantes obsolètes.</li>
-            <li><strong>Mise en plan :</strong> Production de plans de définition stricts respectant les normes ISO (tolérancement, cotation fonctionnelle).</li>
-            <li><strong>Revue de conception :</strong> Audits techniques de vos modèles actuels pour identifier les fragilités.</li>
-          </ul>
         </div>
         
         <aside class="detail-sidebar" data-reveal>

@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maintenance corrective & curative | ExoMaintenance</title>
     <meta name="description" content="Dépannage d'urgence, remise en état complexe et réparation lourde d'installations industrielles critiques." />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="interior.css" />
     <script src="script.js" defer></script>
   </head>
-  <body class="page-detail">
+  <body class="page-detail service-maintenance">
     <div data-site-header></div>
 
     <main class="page-main">
       <section class="detail-hero" data-reveal>
-        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80" alt="Maintenance curative industrielle" />
+        <figure class="motion-figure" data-motion>
+          <video id="corrective-repair" src="assets/industrial/motor-repair.mp4" poster="assets/industrial/motor-repair.webp" width="896" height="896" muted playsinline loop preload="none" aria-label="Démontage d’un moteur électrique et réparation de son train d’engrenages en atelier."></video>
+          <button type="button" class="motion-toggle" aria-controls="corrective-repair" aria-label="Lire l’animation" hidden><span aria-hidden="true"></span></button>
+        </figure>
         <div class="detail-hero-content">
+          <a class="cad-breadcrumb" href="services.html">Services</a>
           <p class="eyebrow">Service Intervention</p>
           <h1>Maintenance corrective & curative</h1>
         </div>
