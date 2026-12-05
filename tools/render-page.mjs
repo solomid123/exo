@@ -1,4 +1,4 @@
-import { brandLogoAttributes } from "./brand-logo.mjs";
+import { brandLogoAttributes, brandLogoFile } from "./brand-logo.mjs";
 import { headerMarkup, footerMarkup } from "./site-shell.mjs";
 
 const origin = "https://www.exomaintenance.fr";
@@ -32,6 +32,8 @@ export function pageRenderer(filenames, year = new Date().getUTCFullYear()) {
     let mainId;
     const result = html.replace(tags, (tag, raw, name) => {
       switch (name?.toLowerCase()) {
+        case "head":
+          return `${tag}\n    <link rel="icon" type="image/png" href="/${brandLogoFile}">`;
         case "a":
           return tag.replace(attrs, (attr, space, key, eq, value) => {
             if (key.toLowerCase() !== "href" || !value) return attr;

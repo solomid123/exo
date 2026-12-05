@@ -32,3 +32,29 @@
 /projets/* /projects 301
 /blog/* /blog 301
 /presse/* /presse 301
+
+# Publications retirées : anciennes adresses et variantes statiques.
+/presse-schneider-electric /service-predictive 301
+/presse-schneider-electric.html /service-predictive 301
+/presse-schneider-electric/ /service-predictive 301
+/presse-certification-iso /blog-vibration 301
+/presse-certification-iso.html /blog-vibration 301
+/presse-certification-iso/ /blog-vibration 301
+/presse-bureau-toulouse /industries 301
+/presse-bureau-toulouse.html /industries 301
+/presse-bureau-toulouse/ /industries 301
+/presse-plateforme-predictive /service-predictive 301
+/presse-plateforme-predictive.html /service-predictive 301
+/presse-plateforme-predictive/ /service-predictive 301
+
+# Anciennes illustrations de ces publications et des mentions retirées.
+/assets/press/bureau-toulouse.svg /industries 301
+/assets/press/certification-iso-18436.svg /blog-vibration 301
+/assets/press/partenariat-energie.svg /service-predictive 301
+/assets/press/plateforme-predictive.svg /service-predictive 301
+/assets/press/media-competitivite.svg /blog-roi-maintenance-conditionnelle 301
+/assets/press/media-usines-intelligentes.svg /blog-iot-environnements-difficiles 301
+/assets/press/media-classement-startups.svg /blog-analyse-huiles-double-vie-reducteurs-industriels 301
+/assets/press/banque-images.svg /presse 301
+/assets/press/dossier-presse.svg /presse 301
+/assets/press/chiffres-2026.svg /presse 301

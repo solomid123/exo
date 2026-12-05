@@ -6,6 +6,7 @@
   if (!root) return;
 
   const stage = root.querySelector(".hs-stage");
+  const controls = root.querySelector(".hs-controls");
   const slides = [...root.querySelectorAll(".hs-slide")];
   const bars = [...root.querySelectorAll(".hs-bar")];
   const pauseBtn = root.querySelector("[data-hs-pause]");
@@ -43,6 +44,7 @@
     slides.forEach((slide, i) => {
       const rel = (i - index + n) % n;
       const active = rel === 0;
+      slide.hidden = false;
       slide.classList.toggle("is-active", active);
       slide.classList.toggle("is-next", n > 2 && rel === 1);
       slide.classList.toggle("is-prev", n > 2 && rel === n - 1);
@@ -57,7 +59,6 @@
       if (i === index) bar.setAttribute("aria-current", "true");
       else bar.removeAttribute("aria-current");
     });
-    if (status) status.textContent = `Diapositive ${index + 1} sur ${n}`;
   }
 
   function setSound(muted) {
@@ -85,11 +86,12 @@
     }
   }
 
-  function go(target) {
+  function go(target, announce = true) {
     const leavingVideo = isVideoSlide(index);
     index = (target + n) % n;
     elapsed = 0;
     render();
+    if (announce && status) status.textContent = `Diapositive ${index + 1} sur ${n}`;
     // No sound from a slide that is no longer in front.
     if (leavingVideo && promo && !promo.muted) setSound(true);
     syncVideo();
@@ -119,7 +121,7 @@
     if (running() && !hovering) elapsed += dt;
     const progress = elapsed / durationOf(index);
     setFill(progress);
-    if (progress >= 1) go(index + 1);
+    if (progress >= 1) go(index + 1, false);
   }
 
   // Controls
@@ -198,6 +200,7 @@
   }
 
   render();
+  if (controls) controls.hidden = false;
   setPaused(userPaused);
   requestAnimationFrame(tick);
 })();

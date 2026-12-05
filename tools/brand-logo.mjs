@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-const digest = "c5a4b9bd1a3327b30b2b054696b90e1f59f2b118b73a6ee78f0dadad9e252b3c";
-const width = 448;
-const height = 87;
+const digest = "1c883e8f9665538418ba938188ee19ab84f2ebdcd944f87bfb9a034cb73a27c3";
+const width = 760;
+const height = 200;
 export const brandLogoFile = `assets/design/exomaintenance-${digest.slice(0, 8)}.png`;
 export const brandLogoAttributes = `src="/${brandLogoFile}" width="${width}" height="${height}"`;
 

@@ -79,7 +79,7 @@ const pages = [
   },
   { href: "/projects", label: "Projets", childrenPrefix: "/projet-" },
   { href: "/blog", label: "Blog", childrenPrefix: "/blog-" },
-  { href: "/presse", label: "Presse", childrenPrefix: "/presse-" },
+  { href: "/presse", label: "Presse" },
   { href: "/contact", label: "Contact" }
 ];
 
