@@ -78,6 +78,8 @@
   color: var(--site-ink);
 }
 .wordmark img { display: block; width: 100%; height: auto; }
+/* Scale the image without changing the home link's hit area or masthead layout. */
+.masthead .wordmark img { transform: scale(.73); transform-origin: left center; }
 .mast-nav { display: flex; align-self: stretch; align-items: stretch; gap: clamp(9px, 1.25vw, 24px); }
 .mast-nav[hidden], .mast-submenu[hidden] { display: none; }
 .mast-row, .mast-group { display: flex; align-items: stretch; }
