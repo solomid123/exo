@@ -1,7 +1,9 @@
 """Run after `sh build.sh`: python3 tests/check-site.py (standard library only)."""
 from collections import Counter
 from html.parser import HTMLParser
+import json
 from pathlib import Path
+from struct import unpack
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -15,6 +17,7 @@ class Page(HTMLParser):
         super().__init__()
         self.stack, self.links, self.copy, self.canons, self.controls = [], [], [], [], []
         self.count, self.ids, self.robots = Counter(), Counter(), []
+        self.brand_images, self.json_ld = [], []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -24,6 +27,15 @@ class Page(HTMLParser):
         scope = self.stack[-1][1] if self.stack else "page"
         if "data-site-header" in a or "data-site-footer" in a:
             scope = "shell"
+        if tag == "a" and "wordmark" in classes:
+            assert scope == "shell" and a.get("href") == "/" and a.get("aria-label") == "ExoMaintenance, accueil"
+            scope = "wordmark"
+        if tag == "img" and scope == "wordmark":
+            landmark = next(t for t, _ in reversed(self.stack) if t in ("header", "footer"))
+            assert a.get("alt", "").strip(), "missing brand image alternative"
+            self.brand_images.append((landmark, a.get("src"), a.get("width"), a.get("height")))
+        if tag == "script" and a.get("type") == "application/ld+json":
+            scope = "json-ld"
         if tag == "nav" and a.get("id") == "main-navigation":
             scope = "nav"
             self.count["nav"] += 1
@@ -50,8 +62,10 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, data):
-        if self.stack and self.stack[-1][1] == "page" and data.strip():
+        if self.stack and self.stack[-1][1] in ("page", "json-ld") and data.strip():
             self.copy.append(data)
+            if self.stack[-1][1] == "json-ld":
+                self.json_ld.append(json.loads(data))
 
 
 def clean_path(name):
@@ -78,11 +92,19 @@ def main():
     assert len(locs) == len(urls) and set(files) == set(urls), "sitemap must exactly match indexable output"
     aliases = {**{p: p for p in files}, **{"/" + f.name: p for p, f in files.items()}}
     pages = {p: Page(f) for p, f in files.items()}
+    org, = (n for data in pages["/"].json_ld for n in data.get("@graph", []) if n.get("@type") == "Organization")
+    logo = urlsplit(org["logo"])
+    assert org["logo"] == urljoin(urls["/"], logo.path) and logo.path.startswith("/assets/design/") and logo.path.endswith(".png")
+    png = (DIST / logo.path.lstrip("/")).read_bytes()
+    assert png.startswith(b"\x89PNG\r\n\x1a\n") and not any(DIST.rglob("*.b64"))
+    width, height = unpack(">II", png[16:24])
+    expected_logos = [(landmark, logo.path, str(width), str(height)) for landmark in ("header", "footer")]
     graph = {p: set() for p in pages}
     internal = body_links = 0
     for p, page in pages.items():
         assert page.canons == [urls[p]] and page.count == {"header": 1, "nav": 1, "footer": 1}, p
         assert all(page.ids[control] == 1 for control in page.controls), (p, "aria-controls")
+        assert page.brand_images == expected_logos, (p, "header/footer must match the published Organization logo")
         original = Page(ROOT / files[p].name)
         body = [h for scope, h, _, _ in page.links if scope == "page"]
         assert body == [expected_body_href(h, urls[p], aliases) for _, h, _, _ in original.links], p

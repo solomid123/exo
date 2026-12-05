@@ -71,7 +71,7 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  width: clamp(230px, 22vw, 320px);
+  width: clamp(230px, 22vw, 304px);
   max-width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -209,7 +209,7 @@
 }
 @media (max-width: 600px) {
   .masthead-inner { gap: 5px; min-height: 54px; }
-  .masthead .wordmark { width: clamp(200px, 61vw, 270px); }
+  .masthead .wordmark { width: clamp(200px, 61vw, 248px); }
   .mast-contact { font-size: 12px; gap: 3px; }
   .site-end-inner { grid-template-columns: 1fr; }
   .site-end { padding-top: 32px; }

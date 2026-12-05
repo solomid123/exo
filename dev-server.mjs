@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
+import { brandLogoFile, readBrandLogo } from "./tools/brand-logo.mjs";
 import { pageRenderer } from "./tools/render-page.mjs";
 import { media, vendor } from "./tools/vendor-etudes.mjs";
 import { extname, join } from "node:path";
@@ -8,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const renderPage = pageRenderer(await readdir(root));
+const brandLogo = await readBrandLogo();
 const caseImages = new Set(media.map(image => `assets/etudes/${image.file}`));
 let caseImagesReady;
 const host = "127.0.0.1";
@@ -26,6 +28,15 @@ const mime = {
   ".txt": "text/plain; charset=utf-8"
 };
 const entryAssets = new Set(["styles.css", "home.css", "interior.css", "etudes.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
+
+function fileHeaders(filename, size) {
+  return {
+    "Content-Type": mime[extname(filename).toLowerCase()],
+    "Content-Length": size,
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+  };
+}
 
 function publicPath(pathname) {
   if (pathname === "/") return "index.html";
@@ -60,6 +71,10 @@ const server = createServer(async (request, response) => {
   }
   try {
     if (!filename) throw new Error("Unknown page");
+    if (filename === brandLogoFile) {
+      response.writeHead(200, fileHeaders(filename, brandLogo.length)).end(request.method === "HEAD" ? undefined : brandLogo);
+      return;
+    }
     let path = join(root, filename);
     if (caseImages.has(filename)) {
       caseImagesReady ??= vendor({ root, cache: process.env.EXO_MEDIA_CACHE }).catch(error => {
@@ -74,12 +89,7 @@ const server = createServer(async (request, response) => {
     }
     const file = await stat(path);
     if (!file.isFile()) throw new Error("Unknown page");
-    const headers = {
-      "Content-Type": mime[extname(filename).toLowerCase()],
-      "Content-Length": file.size,
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff"
-    };
+    const headers = fileHeaders(filename, file.size);
     if (filename.endsWith(".html")) {
       const page = renderPage(filename, await readFile(path, "utf8"));
       headers["Content-Length"] = Buffer.byteLength(page);

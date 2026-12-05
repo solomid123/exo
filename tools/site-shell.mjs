@@ -1,3 +1,5 @@
+import { brandLogoFile } from "./brand-logo.mjs";
+
 const pages = [
   { href: "/", label: "Accueil" },
   { href: "/about", label: "&Agrave; propos" },
@@ -83,7 +85,7 @@ const pages = [
 
 function brandMarkup() {
   return `<a class="wordmark" href="/" aria-label="ExoMaintenance, accueil">
-    <img src="/assets/design/exo-wordmark.png" width="563" height="43" alt="ExoMaintenance">
+    <img src="/${brandLogoFile}" width="760" height="200" alt="ExoMaintenance — Bureau d’études &amp; maintenance">
   </a>`;
 }
 
