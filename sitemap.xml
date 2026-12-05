@@ -11,7 +11,7 @@
   <url><loc>https://www.exomaintenance.fr/about</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.exomaintenance.fr/contact</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.exomaintenance.fr/industries</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.exomaintenance.fr/projects</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projects</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.exomaintenance.fr/secteur-equipements</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.exomaintenance.fr/secteur-infrastructures</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.exomaintenance.fr/secteur-lignes</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
@@ -30,4 +30,11 @@
   <url><loc>https://www.exomaintenance.fr/presse-schneider-electric</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/projet-plan-maintenance</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/projet-reprise</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-calcul-cable-carbone-epoxy</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-cao-cable-composite</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-deformations-fibre-optique</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-etalonnage-capteur-couple</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-qualification-resine-embout</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-optimisation-essais-fatigue</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/projet-analyse-vibratoire-structure</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
 </urlset>
