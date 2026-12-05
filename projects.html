@@ -24,6 +24,7 @@
 
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="interior.css" />
+    <link rel="stylesheet" href="projets-rdmeca.css" />
     <script src="script.js" defer></script>
 
     <link rel="canonical" href="https://www.exomaintenance.fr/projects" />
@@ -32,10 +33,142 @@
     <div data-site-header></div>
 
     <main class="page-main">
-      <section class="shell page-hero" data-reveal>
+      <header class="rd-directory">
+        <h1>Projets et études de cas</h1>
+        <a href="#etudes-exomaintenance">Cas ExoMaintenance<span aria-hidden="true">&nbsp;↓</span></a>
+      </header>
+
+      <section class="rd-gallery" aria-label="Projets présentés par RDMeca">
+        <fieldset class="rd-fieldset">
+          <legend class="rd-sr">Choisir une étude parmi les sept projets présentés par RDMeca</legend>
+          <div class="rd-exhibits">
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-fea" aria-controls="etude-fea" checked>
+            <label class="rd-pick" for="choix-fea"><span class="rd-no" aria-hidden="true">01</span> Calcul</label>
+            <article class="rd-study" id="etude-fea" aria-labelledby="titre-fea">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>01 / 07</span></p>
+                <h2 id="titre-fea">Simuler un câble carbone/époxy</h2>
+                <p class="rd-summary">Le calcul par éléments finis permet d’examiner la rigidité du câble et la manière dont il vibre. L’étude relie ces deux comportements à sa géométrie et à ses matériaux.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/composite-cable-finite-element-analysis/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-fea-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="assets/projects/rdmeca/fea.svg" alt="Coupe du câble et cartes en couleurs des résultats du calcul par éléments finis." fetchpriority="high" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-cad" aria-controls="etude-cad">
+            <label class="rd-pick" for="choix-cad"><span class="rd-no" aria-hidden="true">02</span> CAO</label>
+            <article class="rd-study" id="etude-cad" aria-labelledby="titre-cad">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>02 / 07</span></p>
+                <h2 id="titre-cad">Un câble composite, de la 3D au plan</h2>
+                <p class="rd-summary">Comment passer du modèle numérique au plan de fabrication ? L’étude présente la géométrie d’un câble composite et la vérification des jeux entre ses composants.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/composite-cable-cad-technical-drawings/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-cad-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-cad-collage.webp" alt="Vues de conception et dessins techniques du câble composite." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-shm" aria-controls="etude-shm">
+            <label class="rd-pick" for="choix-shm"><span class="rd-no" aria-hidden="true">03</span> Fibre optique</label>
+            <article class="rd-study" id="etude-shm" aria-labelledby="titre-shm">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>03 / 07</span></p>
+                <h2 id="titre-shm">Lire les déformations par fibre optique</h2>
+                <p class="rd-summary">Une fibre optique mesure les déformations de la structure. La comparaison avec un état de référence permet de suivre leur évolution.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/fiber-optic-structural-health-monitoring/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-shm-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-shm-collage.webp" alt="Visuel de l’étude de suivi des déformations par fibre optique." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-torque" aria-controls="etude-torque">
+            <label class="rd-pick" for="choix-torque"><span class="rd-no" aria-hidden="true">04</span> Couple</label>
+            <article class="rd-study" id="etude-torque" aria-labelledby="titre-torque">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>04 / 07</span></p>
+                <h2 id="titre-torque">Étalonner un capteur de couple</h2>
+                <p class="rd-summary">Pour mesurer le couple sur une machine spéciale, l’étude présente un prototype de capteur. Son étalonnage sur banc met en relation le signal mesuré et le couple appliqué.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/torque-sensor-design-calibration/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-torque-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="assets/projects/rdmeca/torque.svg" alt="Montage du capteur, schéma de l’arbre et courbe de mesure du couple." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-resin" aria-controls="etude-resin">
+            <label class="rd-pick" for="choix-resin"><span class="rd-no" aria-hidden="true">05</span> Résines</label>
+            <article class="rd-study" id="etude-resin" aria-labelledby="titre-resin">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>05 / 07</span></p>
+                <h2 id="titre-resin">Relier le câble à son embout</h2>
+                <p class="rd-summary">À la jonction du câble composite et de l’embout métallique, la résine transmet les efforts. L’étude compare des formulations pour cette liaison mécanique.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/resin-formulation-composite-cable-sockets/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-resin-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="assets/projects/rdmeca/resin.svg" alt="Photographie et dessin en coupe de la liaison entre le câble et son embout." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-ml" aria-controls="etude-ml">
+            <label class="rd-pick" for="choix-ml"><span class="rd-no" aria-hidden="true">06</span> Fatigue</label>
+            <article class="rd-study" id="etude-ml" aria-labelledby="titre-ml">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>06 / 07</span></p>
+                <h2 id="titre-ml">Choisir les essais de fatigue</h2>
+                <p class="rd-summary">Quels essais mener pour mieux estimer la durée de vie d’une pièce ? Cette étude compare des modèles d’apprentissage automatique pour orienter le choix des essais de fatigue.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/machine-learning-fatigue-test-optimisation/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-ml-collage.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-ml-collage.webp" alt="Visuel de l’étude comparant les modèles de durée de vie en fatigue." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+            <input class="rd-radio rd-sr" type="radio" name="etude-rdmeca" id="choix-sigma" aria-controls="etude-sigma">
+            <label class="rd-pick" for="choix-sigma"><span class="rd-no" aria-hidden="true">07</span> Vibrations</label>
+            <article class="rd-study" id="etude-sigma" aria-labelledby="titre-sigma">
+              <div class="rd-copy">
+                <p class="rd-kicker">Projets présentés par RDMeca <span>07 / 07</span></p>
+                <h2 id="titre-sigma">Écouter les vibrations d’une structure</h2>
+                <p class="rd-summary">Les vibrations mesurées sont comparées à celles du modèle numérique. Les écarts entre mesure et simulation renseignent sur l’état de la structure.</p>
+                <div class="rd-links">
+                  <a href="https://rdmeca.com/portfolio/vibration-analysis-predictive-maintenance/">Lire l’étude RDMeca <span aria-hidden="true">↗</span></a>
+                  <a href="https://raw.githubusercontent.com/solomid123/rdmeca/c7d38e083bdf49e8c0aa4209cba322d0fec1314f/public/assets/project-sigma.webp">Ouvrir le visuel original</a>
+                </div>
+              </div>
+              <div class="rd-scene">
+                <img class="rd-frame" src="assets/projects/rdmeca/ecran-cristal.svg" width="910" height="680" alt="" decoding="async">
+                <div class="rd-display"><img class="rd-art" src="assets/projects/rdmeca/sigma.svg" alt="Plaque d’essai quadrillée avec repères de mesure, accéléromètres et excitateur vibratoire." loading="lazy" decoding="async"></div>
+              </div>
+            </article>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="shell page-hero" id="etudes-exomaintenance" aria-labelledby="titre-exomaintenance" data-reveal>
         <div class="feature-copy">
-          <p class="eyebrow">Projets & Études de Cas</p>
-          <h1>Exemples d'interventions et de fiabilisation d'équipements</h1>
+          <p class="eyebrow">Études de cas ExoMaintenance</p>
+          <h2 id="titre-exomaintenance">Exemples d'interventions et de fiabilisation d'équipements</h2>
           <p>
             Découvrez nos expertises en maintenance industrielle, nos plans d'actions sur mesure et les résultats concrets obtenus pour nos clients partenaires.
           </p>

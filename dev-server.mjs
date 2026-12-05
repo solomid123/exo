@@ -22,7 +22,7 @@ const mime = {
   ".mp4": "video/mp4",
   ".txt": "text/plain; charset=utf-8"
 };
-const entryAssets = new Set(["styles.css", "home.css", "interior.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
+const entryAssets = new Set(["styles.css", "home.css", "interior.css", "projets-rdmeca.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
 
 function publicPath(pathname) {
   if (pathname === "/") return "index.html";
