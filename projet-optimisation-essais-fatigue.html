@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Choisir les essais de fatigue les plus instructifs | ExoMaintenance</title>
+    <meta name="description" content="Un modèle par gradient boosting et un modèle linéaire sont comparés pour réduire le plan d’essais sans perdre en précision sur les cas évalués.">
+    <link rel="canonical" href="https://www.exomaintenance.fr/projet-optimisation-essais-fatigue">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="ExoMaintenance">
+    <meta property="og:title" content="Choisir les essais de fatigue les plus instructifs">
+    <meta property="og:description" content="Un modèle par gradient boosting et un modèle linéaire sont comparés pour réduire le plan d’essais sans perdre en précision sur les cas évalués.">
+    <meta property="og:url" content="https://www.exomaintenance.fr/projet-optimisation-essais-fatigue">
+    <meta property="og:image" content="https://www.exomaintenance.fr/assets/etudes/ml.webp">
+    <meta property="og:image:alt" content="Comparaison de modèles de durée de vie pour le choix des essais de fatigue.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/interior.css">
+    <link rel="stylesheet" href="/etudes.css">
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="page-detail">
+    <div data-site-header></div>
+    <main class="page-main">
+      <article class="case-file">
+        <header class="case-file-head">
+          <div class="shell">
+            <nav aria-label="Fil d’Ariane"><a href="/projects">← Projets et études de cas</a></nav>
+            <p class="case-kicker">Étude de cas <span>06 / 07</span> · Données d’essais</p>
+            <h1>Choisir les essais de fatigue les plus instructifs</h1>
+            <p class="case-lead">Un modèle par gradient boosting et un modèle linéaire sont comparés pour réduire le plan d’essais sans perdre en précision sur les cas évalués.</p>
+          </div>
+        </header>
+        <div class="shell case-file-grid">
+          <div class="case-notes">
+            <section><h2>Quels essais apportent de l’information ?</h2><p>Une campagne de fatigue relie les conditions de chargement à la durée de vie observée. La question n’est pas de supprimer les essais physiques, mais de déterminer quelles combinaisons de chargement contribuent le plus à la qualité de l’estimation.</p></section>
+            <section><h2>Comparer deux façons de prédire la durée de vie</h2><p>Un modèle linéaire sert de point de comparaison avec un modèle par gradient boosting, qui construit sa prédiction par corrections successives. La validation croisée évalue les prédictions sur des données écartées à tour de rôle de l’apprentissage. Elle permet de comparer les modèles autrement que sur les seuls essais qui ont servi à les ajuster.</p></section>
+            <section><h2>Un plan plus court dans le domaine étudié</h2><p>Le rapport de contrainte et la contrainte maximale figurent parmi les variables les plus influentes. Dans les conditions évaluées, un plan raccourci a conservé une précision comparable à celle du protocole initial. Ce constat ne s’étend pas automatiquement à d’autres chargements.</p></section>
+          </div>
+          <figure class="case-plate">
+            <img src="/assets/etudes/ml.webp" alt="Comparaison de modèles de durée de vie pour le choix des essais de fatigue." decoding="async">
+            <figcaption><span>Planche 06</span> Données d’essais</figcaption>
+          </figure>
+        </div>
+        <footer class="shell case-file-foot">
+          <a href="/projects">← Toutes les études de cas</a>
+          <a class="btn-trillion" href="/contact">Parler de votre projet avec ExoMaintenance</a>
+        </footer>
+      </article>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

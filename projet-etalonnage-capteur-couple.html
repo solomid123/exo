@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Étalonner un capteur de couple pour une machine spéciale | ExoMaintenance</title>
+    <meta name="description" content="Du pont de Wheatstone au banc de référence : comment relier le signal d’un capteur au couple appliqué dans un espace contraint.">
+    <link rel="canonical" href="https://www.exomaintenance.fr/projet-etalonnage-capteur-couple">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="ExoMaintenance">
+    <meta property="og:title" content="Étalonner un capteur de couple pour une machine spéciale">
+    <meta property="og:description" content="Du pont de Wheatstone au banc de référence : comment relier le signal d’un capteur au couple appliqué dans un espace contraint.">
+    <meta property="og:url" content="https://www.exomaintenance.fr/projet-etalonnage-capteur-couple">
+    <meta property="og:image" content="https://www.exomaintenance.fr/assets/etudes/torque.webp">
+    <meta property="og:image:alt" content="Montage du capteur, schéma de l’arbre et courbe de mesure du couple.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/interior.css">
+    <link rel="stylesheet" href="/etudes.css">
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="page-detail">
+    <div data-site-header></div>
+    <main class="page-main">
+      <article class="case-file">
+        <header class="case-file-head">
+          <div class="shell">
+            <nav aria-label="Fil d’Ariane"><a href="/projects">← Projets et études de cas</a></nav>
+            <p class="case-kicker">Étude de cas <span>04 / 07</span> · Métrologie</p>
+            <h1>Étalonner un capteur de couple pour une machine spéciale</h1>
+            <p class="case-lead">Du pont de Wheatstone au banc de référence : comment relier le signal d’un capteur au couple appliqué dans un espace contraint.</p>
+          </div>
+        </header>
+        <div class="shell case-file-grid">
+          <div class="case-notes">
+            <section><h2>Mesurer sans ajouter d’encombrement</h2><p>Le prototype doit fournir une mesure de couple à la commande de la machine, dans un espace disponible limité. Il faut donc relier la faible déformation de l’élément sollicité à une valeur de couple exploitable.</p></section>
+            <section><h2>Passer de la déformation au couple</h2><p>Un pont de Wheatstone convertit la déformation en un signal électrique. Sur le banc de référence, un étalonnage automatisé associe le signal du prototype au couple appliqué sur toute la plage de travail. Cette relation est la clé de lecture du capteur : un signal seul n’est pas encore une mesure de couple.</p></section>
+            <section><h2>Une mesure utilisable pour la commande</h2><p>La courbe d’étalonnage donne la correspondance entre signal et couple. Le filtrage en temps réel rend la mesure exploitable par la commande de la machine, dans la plage couverte par le banc.</p></section>
+          </div>
+          <figure class="case-plate">
+            <img src="/assets/etudes/torque.webp" alt="Montage du capteur, schéma de l’arbre et courbe de mesure du couple." decoding="async">
+            <figcaption><span>Planche 04</span> Métrologie</figcaption>
+          </figure>
+        </div>
+        <footer class="shell case-file-foot">
+          <a href="/projects">← Toutes les études de cas</a>
+          <a class="btn-trillion" href="/contact">Parler de votre projet avec ExoMaintenance</a>
+        </footer>
+      </article>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

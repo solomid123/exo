@@ -2,11 +2,14 @@ import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { pageRenderer } from "./tools/render-page.mjs";
+import { media, vendor } from "./tools/vendor-etudes.mjs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const renderPage = pageRenderer(await readdir(root));
+const caseImages = new Set(media.map(image => `assets/etudes/${image.file}`));
+let caseImagesReady;
 const host = "127.0.0.1";
 const port = Number(process.env.PORT || 5173);
 const mime = {
@@ -22,7 +25,7 @@ const mime = {
   ".mp4": "video/mp4",
   ".txt": "text/plain; charset=utf-8"
 };
-const entryAssets = new Set(["styles.css", "home.css", "interior.css", "projets-rdmeca.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
+const entryAssets = new Set(["styles.css", "home.css", "interior.css", "etudes.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
 
 function publicPath(pathname) {
   if (pathname === "/") return "index.html";
@@ -57,7 +60,18 @@ const server = createServer(async (request, response) => {
   }
   try {
     if (!filename) throw new Error("Unknown page");
-    const path = join(root, filename);
+    let path = join(root, filename);
+    if (caseImages.has(filename)) {
+      caseImagesReady ??= vendor({ root, cache: process.env.EXO_MEDIA_CACHE }).catch(error => {
+        caseImagesReady = undefined;
+        throw error;
+      });
+      try { await caseImagesReady; } catch {
+        response.writeHead(503, { "Cache-Control": "no-store" }).end("Illustrations indisponibles");
+        return;
+      }
+      path = join(root, "dist", filename);
+    }
     const file = await stat(path);
     if (!file.isFile()) throw new Error("Unknown page");
     const headers = {
