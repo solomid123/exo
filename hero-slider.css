@@ -100,7 +100,7 @@
 .hs-sound svg { width: 16px; height: 16px; }
 .hs-slide:not(.is-active) .hs-sound { opacity: 0; pointer-events: none; }
 
-/* Slide 2 keeps the original dark homepage hero */
+/* Original dark homepage hero */
 .hs-slide--hero .hs-media {
   background: radial-gradient(ellipse at 96% 12%, #345772, transparent 58%),
               linear-gradient(115deg, #0e1829 18%, #162f48 72%, #294553);
