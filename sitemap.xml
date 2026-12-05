@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.exomaintenance.fr/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.exomaintenance.fr/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.exomaintenance.fr/service-calcul</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.exomaintenance.fr/service-conception</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.exomaintenance.fr/service-corrective</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
@@ -23,11 +23,7 @@
   <url><loc>https://www.exomaintenance.fr/blog-maintenance-predictive-par-ultrasons-detecter-invisible-avant-panne</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/blog-roi-maintenance-conditionnelle</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/blog-vibration</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.exomaintenance.fr/presse</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.exomaintenance.fr/presse-bureau-toulouse</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.exomaintenance.fr/presse-certification-iso</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.exomaintenance.fr/presse-plateforme-predictive</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.exomaintenance.fr/presse-schneider-electric</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.exomaintenance.fr/presse</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/projet-plan-maintenance</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/projet-reprise</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.exomaintenance.fr/projet-calcul-cable-carbone-epoxy</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>

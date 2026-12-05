@@ -727,13 +727,6 @@ function wireMotionFigure(figure) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const favicon = document.createElement("link");
-  favicon.rel = "icon";
-  favicon.type = "image/png";
-  favicon.sizes = "64x64";
-  favicon.href = "assets/design/exo-icon.png";
-  document.head.appendChild(favicon);
-
   // initParticleBackground();
   wireHeader();
   wireContactForm();
@@ -763,7 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "header", "footer", "[data-site-header]", "[data-site-footer]", ".hero-slider", ".section-rail",
     ".page-hero", ".blog-index-hero", ".detail-hero", ".blog-hero-banner", ".press-hero",
     ".solution-panel", "[role='tabpanel']", ".story-track *", ".client-logos", ".m-marquee",
-    ".sr-only", "[hidden]", "details > :not(summary)", "dialog", "form *"
+    ".home-hero", ".sr-only", "[hidden]", "details > :not(summary)", "dialog", "form *"
   ].join(",");
   const MEDIA = "img, video, figure, .feature-image, .motion-figure, .story-track, .solution-layout";
   const CARD = "[class*='-card'], .story-track, .faq-item, .process-step, .editorial-project, .cta-band, .press-cta";

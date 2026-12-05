@@ -17,7 +17,9 @@ class Page(HTMLParser):
         super().__init__()
         self.stack, self.links, self.copy, self.canons, self.controls = [], [], [], [], []
         self.count, self.ids, self.robots = Counter(), Counter(), []
-        self.brand_images, self.json_ld = [], []
+        self.brand_images, self.json_ld, self.icons = [], [], []
+        self.intro_title, self.intro_logos, self.intro_links = [], [], []
+        self.h1_count = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -42,11 +44,27 @@ class Page(HTMLParser):
         for landmark, css in (("header", "masthead"), ("footer", "site-end")):
             if tag == landmark and css in classes:
                 self.count[landmark] += 1
+        if tag == "h1":
+            self.h1_count += 1
+        if "hs-intro" in classes:
+            assert scope != "carousel", "the introduction must not be inside the carousel"
+            scope = "intro"
+        if "data-hero-slider" in a:
+            assert scope != "intro", "the carousel must not contain the introduction links"
+            scope = "carousel"
+        in_intro = scope == "intro"
+        if tag == "img" and in_intro:
+            self.intro_logos.append(tuple(a.get(key) for key in ("src", "width", "height", "alt")))
+        link_scope = "page" if scope in ("intro", "carousel") else scope
         if tag == "a" and "href" in a:
-            self.links.append((scope, a["href"], a.get("aria-current"), "current" in classes))
+            self.links.append((link_scope, a["href"], a.get("aria-current"), "current" in classes))
+            if in_intro:
+                self.intro_links.append(a["href"])
+        if tag == "link" and "icon" in a.get("rel", "").split():
+            self.icons.append(a["href"])
         if "id" in a:
             self.ids[a["id"]] += 1
-        if "aria-controls" in a and scope != "page":
+        if "aria-controls" in a and link_scope != "page":
             self.controls.extend(a["aria-controls"].split())
         if tag == "link" and "canonical" in a.get("rel", "").split():
             self.canons.append(a["href"])
@@ -62,7 +80,9 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, data):
-        if self.stack and self.stack[-1][1] in ("page", "json-ld") and data.strip():
+        if self.stack and self.stack[-1][1] in ("page", "intro", "carousel", "json-ld") and data.strip():
+            if self.stack[-1] == ("h1", "intro"):
+                self.intro_title.append(data.strip())
             self.copy.append(data)
             if self.stack[-1][1] == "json-ld":
                 self.json_ld.append(json.loads(data))
@@ -99,12 +119,16 @@ def main():
     assert png.startswith(b"\x89PNG\r\n\x1a\n") and not any(DIST.rglob("*.b64"))
     width, height = unpack(">II", png[16:24])
     expected_logos = [(landmark, logo.path, str(width), str(height)) for landmark in ("header", "footer")]
+    home = pages["/"]
+    assert home.h1_count == 1 and home.intro_title == ["Bureau d’études mécaniques et maintenance industrielle"]
+    assert home.intro_logos == [(logo.path, str(width), str(height), "ExoMaintenance")]
+    assert home.intro_links == ["/contact", "#expertises"], "the quote CTA must be in the static introduction"
     graph = {p: set() for p in pages}
     internal = body_links = 0
     for p, page in pages.items():
         assert page.canons == [urls[p]] and page.count == {"header": 1, "nav": 1, "footer": 1}, p
         assert all(page.ids[control] == 1 for control in page.controls), (p, "aria-controls")
-        assert page.brand_images == expected_logos, (p, "header/footer must match the published Organization logo")
+        assert page.brand_images == expected_logos and page.icons == [logo.path], (p, "shell and favicon must match the Organization logo")
         original = Page(ROOT / files[p].name)
         body = [h for scope, h, _, _ in page.links if scope == "page"]
         assert body == [expected_body_href(h, urls[p], aliases) for _, h, _, _ in original.links], p
@@ -133,8 +157,30 @@ def main():
     not_found = Page(DIST / "404.html")
     assert "noindex" in not_found.robots and all(h in pages for _, h, _, _ in not_found.links)
     assert "/404" not in urls and "/404.html" not in urls
+
+    redirects = {}
+    for line in (DIST / "_redirects").read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[0].startswith("/") and parts[2] == "301":
+            redirects.setdefault(parts[0], parts[1])
+    retired = 0
+    for source in ROOT.glob("presse-*.html"):
+        route = clean_path(source.name)
+        target = redirects[route]
+        assert target in pages and target not in redirects and route not in urls, route
+        assert all(redirects[route + suffix] == target for suffix in (".html", "/")), route
+        assert not (DIST / source.name).exists(), route
+        fallback = Page(source)
+        assert fallback.robots == ["noindex"] and [link[1] for link in fallback.links] == [target], route
+        retired += 1
+    press_assets = [path for path in redirects if path.startswith("/assets/press/")]
+    for path in press_assets:
+        assert redirects[path] in pages and not (DIST / path.lstrip("/")).exists(), path
+
     print(f"{len(seen)}/{len(pages)} sitemap pages reachable from /; {internal} canonical internal links "
-          f"({body_links} in page content); one header/footer and correct active navigation per page; 404 and crawl controls unchanged.")
+          f"({body_links} in page content); one header/footer and correct active navigation per page.")
+    print(f"Homepage headline, quote CTA and brand verified; {retired} retired press pages and "
+          f"{len(press_assets)} illustrations redirected and excluded; 404 and robots.txt unchanged.")
 
 
 if __name__ == "__main__":

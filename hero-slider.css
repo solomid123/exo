@@ -1,12 +1,16 @@
 /* ═══ Homepage hero slider (3 slides, peeking neighbours, floating card, progress bars) ═══ */
+.home-hero {
+  padding: clamp(24px, 4vw, 64px) 0 clamp(26px, 2.6vw, 40px);
+  background: linear-gradient(180deg, #eef5fb 0%, #f7fafd 55%, #ffffff 100%);
+}
 .hero-slider {
   --hs-radius: clamp(14px, 1.4vw, 24px);
   --hs-blue: #0067b8;
   position: relative;
-  padding: clamp(58px, 5.6vw, 96px) 0 clamp(26px, 2.6vw, 40px);
-  background: linear-gradient(180deg, #eef5fb 0%, #f7fafd 55%, #ffffff 100%);
+  padding-top: 40px;
   overflow: clip;
 }
+.hs-slide[hidden], .hs-controls[hidden] { display: none; }
 .hs-stage {
   position: relative;
   width: var(--home-width);
@@ -81,7 +85,7 @@
 }
 .hs-slide:not(.is-active) .hs-card { transform: translateY(8px); }
 .hs-card .hs-eyebrow { margin: 0 0 6px; color: #0a5a96; font: 600 12px/1.3 var(--site-font); letter-spacing: .06em; text-transform: uppercase; }
-.hs-card h3 { margin: 0 0 6px; font: 600 clamp(18px, 1.35vw, 22px)/1.25 var(--site-heading); letter-spacing: -.02em; }
+.hs-card .hs-card-title { margin: 0 0 6px; font: 600 clamp(18px, 1.35vw, 22px)/1.25 var(--site-heading); letter-spacing: -.02em; }
 .hs-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: #374250; }
 .hs-card a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #0a3e78; }
 .hs-card a span { transition: transform .2s; }
@@ -165,7 +169,7 @@
   .hs-slide--hero .motion-figure { width: min(100%, 300px); }
 }
 @media (max-width: 720px) {
-  .hero-slider { padding-top: 28px; }
+  .hero-slider { padding-top: 0; }
   .hs-stage { aspect-ratio: 4 / 5; min-height: 500px; max-height: 640px; }
   .hs-slide { inset: 0; }
   .hs-slide.is-prev, .hs-slide.is-next { opacity: 0; pointer-events: none; transform: scale(.94); }
@@ -185,21 +189,23 @@
 /* ═══ Intro above the slider: big centred title, lead, two actions ═══ */
 .hs-intro {
   width: min(var(--home-width), 1180px);
-  margin: 0 auto clamp(48px, 5.4vw, 92px);
+  margin: 0 auto clamp(16px, 2vw, 36px);
   text-align: center;
   color: #0e1726;
 }
 .hs-intro h1 {
-  margin: 0;
-  font: 600 clamp(38px, 5.2vw, 88px)/1.04 var(--site-heading);
+  max-width: 24ch;
+  margin: 0 auto;
+  font: 600 clamp(32px, 5.2vw, 72px)/1.08 var(--site-heading);
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.hs-intro h1 > .hs-intro-logo {
+.hs-intro-logo {
   display: block;
-  width: min(100%, 6.5em, 480px);
+  width: clamp(180px, 31vw, 360px);
+  max-width: 100%;
   height: auto;
-  margin: .18em auto 0;
+  margin: 0 auto clamp(12px, 1.4vw, 20px);
 }
 .hs-intro p {
   max-width: 62ch;
@@ -211,8 +217,8 @@
 }
 .hs-intro-actions {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 14px clamp(20px, 2vw, 32px);
-  margin-top: clamp(26px, 2.6vw, 42px);
+  gap: 8px clamp(20px, 2vw, 32px);
+  margin-top: clamp(16px, 2vw, 30px);
 }
 .hs-intro-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -224,22 +230,14 @@
 }
 .hs-intro-btn:hover { background: #12398a; transform: translateY(-1px); box-shadow: 0 8px 20px rgb(11 42 102 / 22%); }
 .hs-intro-link {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   color: #0b3d8c;
   font: 600 clamp(15px, 1.05vw, 18px)/1.2 var(--site-font);
 }
 .hs-intro-link svg { width: 16px; height: 16px; transition: transform .2s; }
 .hs-intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hs-intro-link:hover svg { transform: translateX(3px); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hs-intro > * { animation: hs-intro-in .85s cubic-bezier(.16,1,.3,1) both; }
-  .hs-intro > :nth-child(2) { animation-delay: .08s; }
-  .hs-intro > :nth-child(3) { animation-delay: .16s; }
-  .hero-slider .hs-stage { animation-delay: .24s; }
-  .hero-slider .hs-controls { animation-delay: .34s; }
-}
-@keyframes hs-intro-in { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+.hs-intro :focus-visible { outline: 3px solid #0b3d8c; outline-offset: 3px; }
 
 @media (max-width: 720px) {
   .hs-intro { margin-bottom: 30px; padding-inline: 4px; }

@@ -4,7 +4,7 @@ import { brandLogoFile, readBrandLogo } from "../tools/brand-logo.mjs";
 import { pageRenderer } from "../tools/render-page.mjs";
 
 const render = pageRenderer(["index.html", "about.html", "404.html"], 2026);
-const source = body => `<div data-site-header></div><main id="content">${body}</main><div data-site-footer></div>`;
+const source = body => `<head></head><div data-site-header></div><main id="content">${body}</main><div data-site-footer></div>`;
 const article = html => html.match(/<main id="content">([\s\S]*?)<\/main>/)[1];
 
 test("rewrite only internal page paths, keeping the complete original query/fragment", () => {
@@ -34,4 +34,6 @@ test("render the hero logo using the shell artwork and intrinsic dimensions", as
   const attributes = `src="/${brandLogoFile}" width="${logo.readUInt32BE(16)}" height="${logo.readUInt32BE(20)}"`;
   assert.equal(article(page), heading.replace("data-brand-logo", attributes) + otherImage);
   assert.equal(page.split(attributes).length - 1, 3);
+  assert.match(page, /<head>\s+<link rel="icon" type="image\/png" href="\/assets\/design\/exomaintenance-[a-f0-9]{8}\.png"><\/head>/);
+  assert.ok(page.includes(`href="/${brandLogoFile}"`));
 });

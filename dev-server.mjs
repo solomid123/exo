@@ -3,12 +3,14 @@ import { createReadStream } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { brandLogoFile, readBrandLogo } from "./tools/brand-logo.mjs";
 import { pageRenderer } from "./tools/render-page.mjs";
+import { readPermanentRedirects } from "./tools/site-redirects.mjs";
 import { media, vendor } from "./tools/vendor-etudes.mjs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const renderPage = pageRenderer(await readdir(root));
+const redirects = await readPermanentRedirects(join(root, "_redirects"));
+const renderPage = pageRenderer((await readdir(root)).filter(name => !redirects.has(`/${name}`)));
 const brandLogo = await readBrandLogo();
 const caseImages = new Set(media.map(image => `assets/etudes/${image.file}`));
 let caseImagesReady;
@@ -27,7 +29,10 @@ const mime = {
   ".mp4": "video/mp4",
   ".txt": "text/plain; charset=utf-8"
 };
-const entryAssets = new Set(["styles.css", "home.css", "interior.css", "etudes.css", "site-shell.css", "script.js", "showcase.js", "0825-copy.mp4"]);
+const entryAssets = new Set([
+  "styles.css", "home.css", "interior.css", "etudes.css", "site-shell.css", "hero-slider.css",
+  "script.js", "showcase.js", "hero-slider.js", "0825-copy.mp4"
+]);
 
 function fileHeaders(filename, size) {
   return {
@@ -44,7 +49,7 @@ function publicPath(pathname) {
   if (/^[\w-]+$/.test(relative)) return relative + ".html";
   if (/^[\w-]+\.html$/.test(relative) || entryAssets.has(relative)) return relative;
   if (/^assets\/fonts\/[\w-]+\.woff2$/.test(relative) || relative === "assets/design/interior-motion.js") return relative;
-  if (/^assets\/industrial\/[\w-]+\.mp4$/.test(relative)) return relative;
+  if (/^assets\/(?:industrial|video)\/[\w-]+\.mp4$/.test(relative)) return relative;
   if (/^assets\/(?:[\w-]+\/)*[\w -]+\.(?:webp|png|jpe?g|svg|txt)$/i.test(relative)) return relative;
   return null;
 }
@@ -64,7 +69,14 @@ const server = createServer(async (request, response) => {
   }
   let filename;
   try {
-    filename = publicPath(decodeURIComponent(new URL(request.url, "http://localhost").pathname));
+    const url = new URL(request.url, "http://localhost");
+    const path = decodeURIComponent(url.pathname);
+    const redirect = redirects.get(path);
+    if (redirect) {
+      response.writeHead(301, { Location: redirect + url.search }).end();
+      return;
+    }
+    filename = publicPath(path);
   } catch {
     response.writeHead(400).end();
     return;

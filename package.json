@@ -5,7 +5,8 @@
   "main": "append.js",
   "scripts": {
     "dev": "node dev-server.mjs",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "sh build.sh",
+    "test": "node --test tests/*.test.mjs && npm run build"
   },
   "repository": {
     "type": "git",
