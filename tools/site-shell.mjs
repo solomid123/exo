@@ -1,4 +1,4 @@
-import { brandLogoFile } from "./brand-logo.mjs";
+import { brandLogoAttributes } from "./brand-logo.mjs";
 
 const pages = [
   { href: "/", label: "Accueil" },
@@ -85,7 +85,7 @@ const pages = [
 
 function brandMarkup() {
   return `<a class="wordmark" href="/" aria-label="ExoMaintenance, accueil">
-    <img src="/${brandLogoFile}" width="448" height="87" alt="ExoMaintenance">
+    <img ${brandLogoAttributes} alt="ExoMaintenance">
   </a>`;
 }
 

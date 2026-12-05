@@ -195,6 +195,12 @@
   letter-spacing: -.035em;
   text-wrap: balance;
 }
+.hs-intro h1 > .hs-intro-logo {
+  display: block;
+  width: min(100%, 6.5em, 480px);
+  height: auto;
+  margin: .18em auto 0;
+}
 .hs-intro p {
   max-width: 62ch;
   margin: clamp(18px, 1.8vw, 30px) auto 0;

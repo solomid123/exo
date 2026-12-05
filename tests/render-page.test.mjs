@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { brandLogoFile, readBrandLogo } from "../tools/brand-logo.mjs";
 import { pageRenderer } from "../tools/render-page.mjs";
 
 const render = pageRenderer(["index.html", "about.html", "404.html"], 2026);
@@ -23,4 +24,14 @@ test("render once, keep the skip target, and leave the standalone 404 alone", ()
   assert.throws(() => render("about.html", result), /mount/);
   assert.throws(() => render("about.html", "<main></main>"), /mount/);
   assert.equal(render("404.html", "Not found\n"), "Not found\n");
+});
+
+test("render the hero logo using the shell artwork and intrinsic dimensions", async () => {
+  const heading = '<h1 id="home-title">Bienvenue chez <img class="hs-intro-logo" data-brand-logo alt="ExoMaintenance"></h1>';
+  const otherImage = '<img src="test.png" alt="data-brand-logo">';
+  const page = render("index.html", source(heading + otherImage));
+  const logo = await readBrandLogo();
+  const attributes = `src="/${brandLogoFile}" width="${logo.readUInt32BE(16)}" height="${logo.readUInt32BE(20)}"`;
+  assert.equal(article(page), heading.replace("data-brand-logo", attributes) + otherImage);
+  assert.equal(page.split(attributes).length - 1, 3);
 });

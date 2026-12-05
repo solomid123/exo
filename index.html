@@ -24,9 +24,9 @@
 
     <link rel="preload" as="image" href="assets/industrial/industrial-robotics.webp" fetchpriority="high">
     <link rel="preload" href="assets/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=b62d90ee" />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="hero-slider.css" />
+    <link rel="stylesheet" href="hero-slider.css?v=3c7d1483" />
     <script src="script.js" defer></script>
     <script src="showcase.js" defer></script>
     <script src="hero-slider.js" defer></script>
@@ -40,7 +40,9 @@
     <main id="contenu" class="home-main">
       <section class="hero-slider" id="hero-slider" data-hero-slider aria-roledescription="carrousel" aria-labelledby="home-title">
         <div class="hs-intro">
-          <h1 id="home-title">Bienvenue chez ExoMaintenance</h1>
+          <h1 id="home-title">Bienvenue chez
+            <img class="hs-intro-logo" data-brand-logo alt="ExoMaintenance">
+          </h1>
           <p>Chaque arrêt de production coûte cher. De la conception mécanique à la maintenance prédictive, nous fiabilisons vos équipements en France et en Europe.</p>
           <div class="hs-intro-actions">
             <a class="hs-intro-btn" href="#expertises">Découvrir nos expertises</a>

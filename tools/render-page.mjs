@@ -1,3 +1,4 @@
+import { brandLogoAttributes } from "./brand-logo.mjs";
 import { headerMarkup, footerMarkup } from "./site-shell.mjs";
 
 const origin = "https://www.exomaintenance.fr";
@@ -37,6 +38,9 @@ export function pageRenderer(filenames, year = new Date().getUTCFullYear()) {
             const before = unpack(value), after = canonicalHref(before, current);
             return before === after ? attr : `${space}${key}${eq}"${after.replaceAll('"', '&quot;')}"`;
           });
+        case "img":
+          return tag.replace(attrs, (attr, space, key, eq, value) =>
+            key.toLowerCase() === "data-brand-logo" && value === undefined ? space + brandLogoAttributes : attr);
         case "main": {
           if (mainId !== undefined) throw new Error(`${filename}: multiple main landmarks`);
           const id = [...tag.matchAll(attrs)].find(m => m[2].toLowerCase() === "id");

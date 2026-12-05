@@ -1809,8 +1809,6 @@ html, body { overflow-x: clip; }
     flex: none; min-height: clamp(84px, 6.5vw, 116px);
     padding: 0 clamp(26px, 3vw, 56px); border: 0;
   }
-  .m-marquee > .client-logos img { filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
-  .m-marquee > .client-logos li:hover img { filter: none; opacity: 1; }
 
   /* ── 9. Sticky header that hides on the way down and returns on the way up ── */
   body:not(.page-home) > [data-site-header] {
