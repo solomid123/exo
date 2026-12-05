@@ -85,7 +85,7 @@ const pages = [
 
 function brandMarkup() {
   return `<a class="wordmark" href="/" aria-label="ExoMaintenance, accueil">
-    <img src="/${brandLogoFile}" width="760" height="200" alt="ExoMaintenance — Bureau d’études &amp; maintenance">
+    <img src="/${brandLogoFile}" width="448" height="87" alt="ExoMaintenance">
   </a>`;
 }
 
