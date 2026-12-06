@@ -26,7 +26,7 @@
     <link rel="preload" href="assets/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css?v=b62d90ee" />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="hero-slider.css?v=home-intro" />
+    <link rel="stylesheet" href="hero-slider.css?v=home-intro-video" />
     <script src="script.js" defer></script>
     <script src="showcase.js" defer></script>
     <script src="hero-slider.js" defer></script>
@@ -48,6 +48,14 @@
           </div>
           <p>Chaque arrêt de production coûte cher. De la conception mécanique à la maintenance prédictive, nous fiabilisons vos équipements en France et en Europe.</p>
         </div>
+        <figure class="home-intro-video">
+          <video controls playsinline preload="none" width="1920" height="1080"
+            poster="/assets/home/maintenance-atelier.svg" aria-labelledby="home-intro-video-caption">
+            <source src="/assets/video/maintenance-atelier.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
+          </video>
+          <figcaption id="home-intro-video-caption">Maintenance industrielle en atelier — vidéo ExoMaintenance</figcaption>
+        </figure>
         <div class="hero-slider" id="hero-slider" data-hero-slider role="region" aria-roledescription="carrousel" aria-label="Nos expertises en images">
           <div class="hs-stage">
             <article class="hs-slide hs-slide--hero is-active" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">

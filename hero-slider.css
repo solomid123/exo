@@ -239,7 +239,26 @@
 .hs-intro-link:hover svg { transform: translateX(3px); }
 .hs-intro :focus-visible { outline: 3px solid #0b3d8c; outline-offset: 3px; }
 
+.home-intro-video {
+  width: min(var(--home-width), 960px);
+  margin: 0 auto;
+  text-align: center;
+  color: #1d2733;
+}
+.home-intro-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(14px, 1.4vw, 24px);
+  background: #0e1829;
+  box-shadow: 0 12px 32px rgb(14 23 38 / 14%);
+}
+.home-intro-video video:focus-visible { outline: 3px solid #0b3d8c; outline-offset: 4px; }
+.home-intro-video figcaption { margin-top: 10px; font-size: 15px; }
+
 @media (max-width: 720px) {
+  .home-intro-video { margin-bottom: 28px; }
   .hs-intro { margin-bottom: 30px; padding-inline: 4px; }
   .hs-intro-actions { flex-direction: column; }
   .hs-intro-btn { width: 100%; }

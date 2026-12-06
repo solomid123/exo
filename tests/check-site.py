@@ -19,6 +19,7 @@ class Page(HTMLParser):
         self.count, self.ids, self.robots = Counter(), Counter(), []
         self.brand_images, self.json_ld, self.icons = [], [], []
         self.intro_title, self.intro_logos, self.intro_links = [], [], []
+        self.hero_sections, self.intro_videos, self.intro_video_sources = [], [], []
         self.h1_count = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
@@ -46,16 +47,28 @@ class Page(HTMLParser):
                 self.count[landmark] += 1
         if tag == "h1":
             self.h1_count += 1
+        if tag == "section" and "home-hero" in classes:
+            scope = "hero"
         if "hs-intro" in classes:
-            assert scope != "carousel", "the introduction must not be inside the carousel"
+            assert scope == "hero" and self.stack[-1][0] == "section"
+            self.hero_sections.append("intro")
             scope = "intro"
+        if "home-intro-video" in classes:
+            assert tag == "figure" and scope == "hero" and self.stack[-1][0] == "section"
+            self.hero_sections.append("video")
+            scope = "intro-video"
         if "data-hero-slider" in a:
-            assert scope != "intro", "the carousel must not contain the introduction links"
+            assert scope == "hero" and self.stack[-1][0] == "section"
+            self.hero_sections.append("carousel")
             scope = "carousel"
+        if scope == "intro-video" and tag == "video":
+            self.intro_videos.append(a)
+        if scope == "intro-video" and tag == "source" and self.stack[-1][0] == "video":
+            self.intro_video_sources.append(a)
         in_intro = scope == "intro"
         if tag == "img" and in_intro:
             self.intro_logos.append(tuple(a.get(key) for key in ("src", "width", "height", "alt")))
-        link_scope = "page" if scope in ("intro", "carousel") else scope
+        link_scope = "page" if scope in ("hero", "intro", "intro-video", "carousel") else scope
         if tag == "a" and "href" in a:
             self.links.append((link_scope, a["href"], a.get("aria-current"), "current" in classes))
             if in_intro:
@@ -80,7 +93,7 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, data):
-        if self.stack and self.stack[-1][1] in ("page", "intro", "carousel", "json-ld") and data.strip():
+        if self.stack and self.stack[-1][1] in ("page", "hero", "intro", "intro-video", "carousel", "json-ld") and data.strip():
             if self.stack[-1] == ("h1", "intro"):
                 self.intro_title.append(data.strip())
             self.copy.append(data)
@@ -105,6 +118,34 @@ def expected_body_href(href, base, paths):
     return clean + href[suffix_at:]
 
 
+def check_fast_start_mp4(media, size):
+    boxes = set()
+    while (offset := media.tell()) < size:
+        header = media.read(8)
+        assert len(header) == 8, "truncated MP4 box header"
+        length, kind = unpack(">I4s", header)
+        header_size = 8
+        if length == 1:
+            extension = media.read(8)
+            assert len(extension) == 8, "truncated MP4 extended box size"
+            length, = unpack(">Q", extension)
+            header_size = 16
+        elif length == 0:
+            length = size - offset
+        if kind == b"uuid":
+            header_size += 16
+        assert header_size <= length <= size - offset, "invalid MP4 box size"
+        if offset == 0:
+            assert kind == b"ftyp" and length >= header_size + 8, "published video must be an MP4"
+        if kind in (b"moov", b"mdat"):
+            assert length > header_size, "empty MP4 index or media data"
+        if kind == b"mdat":
+            assert b"moov" in boxes, "put the MP4 index before the media data for fast playback"
+        boxes.add(kind)
+        media.seek(offset + length)
+    assert {b"moov", b"mdat"} <= boxes, "MP4 is missing its index or media data"
+
+
 def main():
     locs = [x.text for x in ET.parse(DIST / "sitemap.xml").findall(".//{*}loc")]
     urls = {urlsplit(u).path: u for u in locs}
@@ -123,6 +164,21 @@ def main():
     assert home.h1_count == 1 and home.intro_title == ["Bureau d’études mécaniques et maintenance industrielle"]
     assert home.intro_logos == [(logo.path, str(width), str(height), "ExoMaintenance")]
     assert home.intro_links == ["/contact", "#expertises"], "the quote CTA must be in the static introduction"
+    assert home.hero_sections == ["intro", "video", "carousel"], "the video must follow the full intro and precede the carousel"
+    video, = home.intro_videos
+    source, = home.intro_video_sources
+    assert {"controls", "playsinline"} <= video.keys() and not {"autoplay", "muted", "loop"} & video.keys()
+    assert video.get("preload") == "none" and (video.get("width"), video.get("height")) == ("1920", "1080")
+    assert home.ids[video.get("aria-labelledby")] == 1, "the video needs an accessible label"
+    assert video.get("poster") == "/assets/home/maintenance-atelier.svg"
+    assert (DIST / video["poster"].lstrip("/")).is_file(), "missing video poster"
+    assert source == {"src": "/assets/video/maintenance-atelier.mp4", "type": "video/mp4"}
+    clip = DIST / unquote(source["src"]).lstrip("/")
+    assert clip.is_file(), "missing homepage video asset"
+    size = clip.stat().st_size
+    assert 16 < size <= 25 * 1024**2, "video is empty or exceeds the Cloudflare Pages per-asset limit"
+    with clip.open("rb") as media:
+        check_fast_start_mp4(media, size)
     graph = {p: set() for p in pages}
     internal = body_links = 0
     for p, page in pages.items():
@@ -179,7 +235,7 @@ def main():
 
     print(f"{len(seen)}/{len(pages)} sitemap pages reachable from /; {internal} canonical internal links "
           f"({body_links} in page content); one header/footer and correct active navigation per page.")
-    print(f"Homepage headline, quote CTA and brand verified; {retired} retired press pages and "
+    print(f"Homepage headline, quote CTA, brand and intro video verified; {retired} retired press pages and "
           f"{len(press_assets)} illustrations redirected and excluded; 404 and robots.txt unchanged.")
 
 
