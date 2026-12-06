@@ -118,6 +118,34 @@ def expected_body_href(href, base, paths):
     return clean + href[suffix_at:]
 
 
+def check_fast_start_mp4(media, size):
+    boxes = set()
+    while (offset := media.tell()) < size:
+        header = media.read(8)
+        assert len(header) == 8, "truncated MP4 box header"
+        length, kind = unpack(">I4s", header)
+        header_size = 8
+        if length == 1:
+            extension = media.read(8)
+            assert len(extension) == 8, "truncated MP4 extended box size"
+            length, = unpack(">Q", extension)
+            header_size = 16
+        elif length == 0:
+            length = size - offset
+        if kind == b"uuid":
+            header_size += 16
+        assert header_size <= length <= size - offset, "invalid MP4 box size"
+        if offset == 0:
+            assert kind == b"ftyp" and length >= header_size + 8, "published video must be an MP4"
+        if kind in (b"moov", b"mdat"):
+            assert length > header_size, "empty MP4 index or media data"
+        if kind == b"mdat":
+            assert b"moov" in boxes, "put the MP4 index before the media data for fast playback"
+        boxes.add(kind)
+        media.seek(offset + length)
+    assert {b"moov", b"mdat"} <= boxes, "MP4 is missing its index or media data"
+
+
 def main():
     locs = [x.text for x in ET.parse(DIST / "sitemap.xml").findall(".//{*}loc")]
     urls = {urlsplit(u).path: u for u in locs}
@@ -147,12 +175,10 @@ def main():
     assert source == {"src": "/assets/video/Adobe%20Express%20-%20maintenance-atelier%20%282%29.mp4", "type": "video/mp4"}
     clip = DIST / unquote(source["src"]).lstrip("/")
     assert clip.is_file(), "missing homepage video asset"
-    assert 16 < clip.stat().st_size <= 25 * 1024**2, "video is empty or exceeds the Cloudflare Pages per-asset limit"
+    size = clip.stat().st_size
+    assert 16 < size <= 25 * 1024**2, "video is empty or exceeds the Cloudflare Pages per-asset limit"
     with clip.open("rb") as media:
-        header_size, box = unpack(">I4s", media.read(8))
-        assert box == b"ftyp", "published video must be an MP4"
-        media.seek(header_size)
-        assert media.read(8)[4:] == b"moov", "put the MP4 index before the media data for fast playback"
+        check_fast_start_mp4(media, size)
     graph = {p: set() for p in pages}
     internal = body_links = 0
     for p, page in pages.items():
