@@ -49,7 +49,7 @@ function publicPath(pathname) {
   if (/^[\w-]+$/.test(relative)) return relative + ".html";
   if (/^[\w-]+\.html$/.test(relative) || entryAssets.has(relative)) return relative;
   if (/^assets\/fonts\/[\w-]+\.woff2$/.test(relative) || relative === "assets/design/interior-motion.js") return relative;
-  if (/^assets\/(?:industrial|video)\/[\w-]+\.mp4$/.test(relative)) return relative;
+  if (relative === "assets/video/Adobe Express - maintenance-atelier (2).mp4" || /^assets\/(?:industrial|video)\/[\w-]+\.mp4$/.test(relative)) return relative;
   if (/^assets\/(?:[\w-]+\/)*[\w -]+\.(?:webp|png|jpe?g|svg|txt)$/i.test(relative)) return relative;
   return null;
 }

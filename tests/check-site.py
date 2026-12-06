@@ -144,8 +144,8 @@ def main():
     assert home.ids[video.get("aria-labelledby")] == 1, "the video needs an accessible label"
     assert video.get("poster") == "/assets/home/maintenance-atelier.svg"
     assert (DIST / video["poster"].lstrip("/")).is_file(), "missing video poster"
-    assert source == {"src": "/assets/video/maintenance-atelier.mp4", "type": "video/mp4"}
-    clip = DIST / source["src"].lstrip("/")
+    assert source == {"src": "/assets/video/Adobe%20Express%20-%20maintenance-atelier%20%282%29.mp4", "type": "video/mp4"}
+    clip = DIST / unquote(source["src"]).lstrip("/")
     assert clip.is_file(), "missing homepage video asset"
     assert 16 < clip.stat().st_size <= 25 * 1024**2, "video is empty or exceeds the Cloudflare Pages per-asset limit"
     with clip.open("rb") as media:
