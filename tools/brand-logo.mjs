@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-const digest = "632b6fde79806e0bec4914121b6225876926cdb64eaf9aa19f27156ff4241bea";
+const digest = "ec85e79a69510c45a5fa70c13531243b2b27cd814c6d1de2f9c18915d45114a4";
 const width = 760;
 const height = 200;
 export const brandLogoFile = `assets/design/exomaintenance-${digest.slice(0, 8)}.png`;
