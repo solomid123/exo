@@ -172,7 +172,7 @@ def main():
     assert home.ids[video.get("aria-labelledby")] == 1, "the video needs an accessible label"
     assert video.get("poster") == "/assets/home/maintenance-atelier.svg"
     assert (DIST / video["poster"].lstrip("/")).is_file(), "missing video poster"
-    assert source == {"src": "/assets/video/Adobe%20Express%20-%20maintenance-atelier%20%282%29.mp4", "type": "video/mp4"}
+    assert source == {"src": "/assets/video/maintenance-atelier.mp4", "type": "video/mp4"}
     clip = DIST / unquote(source["src"]).lstrip("/")
     assert clip.is_file(), "missing homepage video asset"
     size = clip.stat().st_size
