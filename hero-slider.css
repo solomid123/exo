@@ -192,6 +192,11 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* Fill most of the first screen; the copy stays centred over the film. */
+  display: grid;
+  align-content: center;
+  min-height: min(88vh, 820px);
+  min-height: min(88svh, 820px);
   padding-block: clamp(36px, 4vw, 72px) clamp(72px, 5vw, 88px);
   margin-block-end: clamp(24px, 2vw, 36px);
   text-align: center;
