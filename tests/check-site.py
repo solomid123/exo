@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+HERO_SCOPES = {"hero", "intro", "intro-video", "intro-content", "intro-control", "carousel"}
+INTRO_CLIP = "/assets/video/maintenance-atelier.mp4"
 
 
 class Page(HTMLParser):
@@ -19,7 +21,8 @@ class Page(HTMLParser):
         self.count, self.ids, self.robots = Counter(), Counter(), []
         self.brand_images, self.json_ld, self.icons = [], [], []
         self.intro_title, self.intro_logos, self.intro_links = [], [], []
-        self.hero_sections, self.intro_videos, self.intro_video_sources = [], [], []
+        self.hero_sections, self.intro_layers = [], []
+        self.intro_videos, self.intro_controls = [], []
         self.h1_count = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
@@ -49,26 +52,32 @@ class Page(HTMLParser):
             self.h1_count += 1
         if tag == "section" and "home-hero" in classes:
             scope = "hero"
-        if "hs-intro" in classes:
-            assert scope == "hero" and self.stack[-1][0] == "section"
-            self.hero_sections.append("intro")
-            scope = "intro"
-        if "home-intro-video" in classes:
-            assert tag == "figure" and scope == "hero" and self.stack[-1][0] == "section"
-            self.hero_sections.append("video")
-            scope = "intro-video"
-        if "data-hero-slider" in a:
-            assert scope == "hero" and self.stack[-1][0] == "section"
-            self.hero_sections.append("carousel")
-            scope = "carousel"
-        if scope == "intro-video" and tag == "video":
-            self.intro_videos.append(a)
-        if scope == "intro-video" and tag == "source" and self.stack[-1][0] == "video":
-            self.intro_video_sources.append(a)
-        in_intro = scope == "intro"
+        elif scope == "hero":
+            if "hs-intro" in classes:
+                scope = "intro"
+            else:
+                assert "data-hero-slider" in a, "no standalone player between the intro and carousel"
+                scope = "carousel"
+            self.hero_sections.append(scope)
+        elif scope == "intro":
+            if tag == "video" and "hs-intro-video" in classes:
+                scope = "intro-video"
+                self.intro_videos.append(a)
+            elif "hs-intro-content" in classes:
+                scope = "intro-content"
+            else:
+                assert tag == "button", "expected only the background, foreground copy and motion control"
+                scope = "intro-control"
+                self.intro_controls.append(a)
+            self.intro_layers.append(scope)
+        if INTRO_CLIP in (a.get("data-src"), a.get("src")):
+            assert tag == "video" and scope == "intro-video", "the maintenance clip belongs only behind the intro"
+        if scope in ("intro-video", "intro-content"):
+            assert tag not in ("source", "figure", "figcaption"), "no separate player, caption or ungated source"
+        in_intro = scope == "intro-content"
         if tag == "img" and in_intro:
             self.intro_logos.append(tuple(a.get(key) for key in ("src", "width", "height", "alt")))
-        link_scope = "page" if scope in ("hero", "intro", "intro-video", "carousel") else scope
+        link_scope = "page" if scope in HERO_SCOPES else scope
         if tag == "a" and "href" in a:
             self.links.append((link_scope, a["href"], a.get("aria-current"), "current" in classes))
             if in_intro:
@@ -93,8 +102,8 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, data):
-        if self.stack and self.stack[-1][1] in ("page", "hero", "intro", "intro-video", "carousel", "json-ld") and data.strip():
-            if self.stack[-1] == ("h1", "intro"):
+        if self.stack and self.stack[-1][1] in HERO_SCOPES | {"page", "json-ld"} and data.strip():
+            if self.stack[-1] == ("h1", "intro-content"):
                 self.intro_title.append(data.strip())
             self.copy.append(data)
             if self.stack[-1][1] == "json-ld":
@@ -164,16 +173,19 @@ def main():
     assert home.h1_count == 1 and home.intro_title == ["Bureau d’études mécaniques et maintenance industrielle"]
     assert home.intro_logos == [(logo.path, str(width), str(height), "ExoMaintenance")]
     assert home.intro_links == ["/contact", "#expertises"], "the quote CTA must be in the static introduction"
-    assert home.hero_sections == ["intro", "video", "carousel"], "the video must follow the full intro and precede the carousel"
+    assert home.hero_sections == ["intro", "carousel"], "the carousel belongs below the complete intro"
+    assert home.intro_layers == ["intro-video", "intro-content", "intro-control"], "the video must back the headline and CTAs"
     video, = home.intro_videos
-    source, = home.intro_video_sources
-    assert {"controls", "playsinline"} <= video.keys() and not {"autoplay", "muted", "loop"} & video.keys()
+    toggle, = home.intro_controls
+    assert {"autoplay", "muted", "playsinline", "loop"} <= video.keys() and "controls" not in video
+    assert video.get("aria-hidden") == "true" and video.get("tabindex") == "-1", "background video is decorative"
     assert video.get("preload") == "none" and (video.get("width"), video.get("height")) == ("1920", "1080")
-    assert home.ids[video.get("aria-labelledby")] == 1, "the video needs an accessible label"
+    assert toggle.get("type") == "button" and toggle.get("aria-label") and "hidden" in toggle
+    assert toggle.get("aria-controls") == video.get("id") and home.ids[video.get("id")] == 1
     assert video.get("poster") == "/assets/home/maintenance-atelier.svg"
     assert (DIST / video["poster"].lstrip("/")).is_file(), "missing video poster"
-    assert source == {"src": "/assets/video/maintenance-atelier.mp4", "type": "video/mp4"}
-    clip = DIST / unquote(source["src"]).lstrip("/")
+    assert video.get("data-src") == INTRO_CLIP and "src" not in video, "respect motion preferences before loading the MP4"
+    clip = DIST / unquote(video["data-src"]).lstrip("/")
     assert clip.is_file(), "missing homepage video asset"
     size = clip.stat().st_size
     assert 16 < size <= 25 * 1024**2, "video is empty or exceeds the Cloudflare Pages per-asset limit"
@@ -235,7 +247,7 @@ def main():
 
     print(f"{len(seen)}/{len(pages)} sitemap pages reachable from /; {internal} canonical internal links "
           f"({body_links} in page content); one header/footer and correct active navigation per page.")
-    print(f"Homepage headline, quote CTA, brand and intro video verified; {retired} retired press pages and "
+    print(f"Homepage headline, quote CTA, brand and decorative intro background verified; {retired} retired press pages and "
           f"{len(press_assets)} illustrations redirected and excluded; 404 and robots.txt unchanged.")
 
 
