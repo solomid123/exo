@@ -22,14 +22,14 @@
     <meta name="twitter:description" content="Expert en maintenance industrielle et études mécaniques." />
     <meta name="twitter:image" content="https://www.exomaintenance.fr/assets/industrial/industrial-robotics.webp" />
 
-    <link rel="preload" as="image" href="assets/industrial/industrial-robotics.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/home/maintenance-atelier.svg" fetchpriority="high">
     <link rel="preload" href="assets/fonts/NeueEinstellung-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css?v=b62d90ee" />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="hero-slider.css?v=home-intro-video" />
+    <link rel="stylesheet" href="hero-slider.css?v=hero-film-1" />
     <script src="script.js" defer></script>
     <script src="showcase.js" defer></script>
-    <script src="hero-slider.js" defer></script>
+    <script src="hero-slider.js?v=hero-film-1" defer></script>
   
     <link rel="canonical" href="https://www.exomaintenance.fr/" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.exomaintenance.fr/#org", "name": "ExoMaintenance", "url": "https://www.exomaintenance.fr/", "logo": "https://www.exomaintenance.fr/assets/design/exomaintenance-ec85e79a.png", "email": "contact@exomaintenance.fr", "telephone": "+33758551524", "areaServed": ["France", "Europe"], "description": "Bureau d'études mécaniques et maintenance industrielle : conception CAO, simulation FEA, maintenance préventive, prédictive et corrective.", "knowsAbout": ["Conception mécanique", "CAO", "Simulation FEA", "Calcul de structure", "Cotation ISO", "Vérification et validation", "Maintenance préventive", "Maintenance prédictive", "Maintenance corrective", "Maintenance curative", "Analyse vibratoire", "Fiabilisation"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services ExoMaintenance", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conception mécanique et CAO 3D", "url": "https://www.exomaintenance.fr/service-conception"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Calcul de structure et simulation FEA", "url": "https://www.exomaintenance.fr/service-calcul"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Industrialisation et fiabilisation", "url": "https://www.exomaintenance.fr/service-fiabilisation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Maintenance préventive", "url": "https://www.exomaintenance.fr/service-preventive"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Maintenance prédictive", "url": "https://www.exomaintenance.fr/service-predictive"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Maintenance corrective et curative", "url": "https://www.exomaintenance.fr/service-corrective"}}]}}, {"@type": "WebSite", "@id": "https://www.exomaintenance.fr/#website", "url": "https://www.exomaintenance.fr/", "name": "ExoMaintenance", "inLanguage": "fr-FR", "publisher": {"@id": "https://www.exomaintenance.fr/#org"}}]}</script>
@@ -40,22 +40,20 @@
     <main id="contenu" class="home-main">
       <section class="home-hero" aria-labelledby="home-title">
         <div class="hs-intro">
-          <img class="hs-intro-logo" data-brand-logo alt="ExoMaintenance">
-          <h1 id="home-title">Bureau d’études mécaniques et maintenance industrielle</h1>
-          <div class="hs-intro-actions">
-            <a class="hs-intro-btn" href="/contact">Demander un devis</a>
-            <a class="hs-intro-link" href="#expertises">Découvrir nos expertises <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <video class="hs-intro-video" id="home-intro-film" autoplay muted loop playsinline preload="none"
+            width="1920" height="1080" poster="/assets/home/maintenance-atelier.svg"
+            data-src="/assets/video/maintenance-atelier.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+          <div class="hs-intro-content">
+            <img class="hs-intro-logo" data-brand-logo alt="ExoMaintenance">
+            <h1 id="home-title">Bureau d’études mécaniques et maintenance industrielle</h1>
+            <div class="hs-intro-actions">
+              <a class="hs-intro-btn" href="/contact">Demander un devis</a>
+              <a class="hs-intro-link" href="#expertises">Découvrir nos expertises <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+            <p>Chaque arrêt de production coûte cher. De la conception mécanique à la maintenance prédictive, nous fiabilisons vos équipements en France et en Europe.</p>
           </div>
-          <p>Chaque arrêt de production coûte cher. De la conception mécanique à la maintenance prédictive, nous fiabilisons vos équipements en France et en Europe.</p>
+          <button type="button" class="motion-toggle" aria-controls="home-intro-film" aria-label="Lire la vidéo d’arrière-plan" hidden><span aria-hidden="true"></span></button>
         </div>
-        <figure class="home-intro-video">
-          <video controls playsinline preload="none" width="1920" height="1080"
-            poster="/assets/home/maintenance-atelier.svg" aria-labelledby="home-intro-video-caption">
-            <source src="/assets/video/maintenance-atelier.mp4" type="video/mp4">
-            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
-          </video>
-          <figcaption id="home-intro-video-caption">Maintenance industrielle en atelier — vidéo ExoMaintenance</figcaption>
-        </figure>
         <div class="hero-slider" id="hero-slider" data-hero-slider role="region" aria-roledescription="carrousel" aria-label="Nos expertises en images">
           <div class="hs-stage">
             <article class="hs-slide hs-slide--hero is-active" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">

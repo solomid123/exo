@@ -1,6 +1,6 @@
 /* ═══ Homepage hero slider (3 slides, peeking neighbours, floating card, progress bars) ═══ */
 .home-hero {
-  padding: clamp(24px, 4vw, 64px) 0 clamp(26px, 2.6vw, 40px);
+  padding: 0 0 clamp(26px, 2.6vw, 40px);
   background: linear-gradient(180deg, #eef5fb 0%, #f7fafd 55%, #ffffff 100%);
 }
 .hero-slider {
@@ -186,12 +186,38 @@
   .hs-slide, .hs-card, .hs-overlay, .hs-hero-copy { transition-duration: .01s; transition-delay: 0s; }
 }
 
-/* ═══ Intro above the slider: big centred title, lead, two actions ═══ */
+/* Full-bleed intro: keep the poster until a frame is actually playing. */
 .hs-intro {
-  width: min(var(--home-width), 1180px);
-  margin: 0 auto clamp(16px, 2vw, 36px);
+  --intro-poster: url("/assets/home/maintenance-atelier.svg");
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(36px, 4vw, 72px) clamp(72px, 5vw, 88px);
+  margin-block-end: clamp(24px, 2vw, 36px);
   text-align: center;
-  color: #0e1726;
+  color: #fff;
+  background: #101a2c;
+}
+.hs-intro.has-video-frame { --intro-poster: none; }
+.hs-intro-video, .hs-intro::before {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hs-intro-video { z-index: 0; object-fit: cover; }
+.hs-intro::before {
+  content: "";
+  z-index: 1;
+  background-image: linear-gradient(180deg, rgb(6 16 28 / 46%), rgb(6 16 28 / 62%) 43%, rgb(6 16 28 / 70%)), var(--intro-poster);
+  background-position: center;
+  background-size: cover;
+}
+.hs-intro-content {
+  position: relative;
+  z-index: 2;
+  width: min(var(--home-width), 1180px);
+  margin-inline: auto;
 }
 .hs-intro h1 {
   max-width: 24ch;
@@ -205,14 +231,17 @@
   width: clamp(180px, 31vw, 360px);
   max-width: 100%;
   height: auto;
-  margin: 0 auto clamp(12px, 1.4vw, 20px);
+  aspect-ratio: 6 / 1;
+  object-fit: cover;
+  margin: 0 auto clamp(16px, 1.6vw, 24px);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 95%);
 }
 .hs-intro p {
   max-width: 62ch;
   margin: clamp(18px, 1.8vw, 30px) auto 0;
   font-size: clamp(17px, 1.3vw, 22px);
   line-height: 1.5;
-  color: #1d2733;
   text-wrap: pretty;
 }
 .hs-intro-actions {
@@ -223,7 +252,7 @@
 .hs-intro-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 12px clamp(24px, 2.2vw, 36px);
-  border-radius: 4px;
+  border: 1px solid #b9d1ef; border-radius: 4px;
   background: #0b2a66; color: white;
   font: 600 clamp(15px, 1.05vw, 18px)/1.2 var(--site-font);
   transition: background .2s, transform .2s, box-shadow .2s;
@@ -231,35 +260,20 @@
 .hs-intro-btn:hover { background: #12398a; transform: translateY(-1px); box-shadow: 0 8px 20px rgb(11 42 102 / 22%); }
 .hs-intro-link {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  color: #0b3d8c;
+  color: inherit;
   font: 600 clamp(15px, 1.05vw, 18px)/1.2 var(--site-font);
 }
 .hs-intro-link svg { width: 16px; height: 16px; transition: transform .2s; }
 .hs-intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hs-intro-link:hover svg { transform: translateX(3px); }
-.hs-intro :focus-visible { outline: 3px solid #0b3d8c; outline-offset: 3px; }
-
-.home-intro-video {
-  width: min(var(--home-width), 960px);
-  margin: 0 auto;
-  text-align: center;
-  color: #1d2733;
+.hs-intro :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hs-intro .motion-toggle {
+  z-index: 2;
+  inset-inline-end: clamp(16px, 2.4vw, 32px);
+  inset-block-end: 16px;
 }
-.home-intro-video video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: clamp(14px, 1.4vw, 24px);
-  background: #0e1829;
-  box-shadow: 0 12px 32px rgb(14 23 38 / 14%);
-}
-.home-intro-video video:focus-visible { outline: 3px solid #0b3d8c; outline-offset: 4px; }
-.home-intro-video figcaption { margin-top: 10px; font-size: 15px; }
 
 @media (max-width: 720px) {
-  .home-intro-video { margin-bottom: 28px; }
-  .hs-intro { margin-bottom: 30px; padding-inline: 4px; }
   .hs-intro-actions { flex-direction: column; }
   .hs-intro-btn { width: 100%; }
 }

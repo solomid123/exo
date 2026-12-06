@@ -1,3 +1,59 @@
+/* The decorative intro film is independent of the carousel below. */
+(() => {
+  const intro = document.querySelector(".hs-intro");
+  if (!intro) return;
+  const video = intro.querySelector(".hs-intro-video");
+  const button = intro.querySelector(".motion-toggle");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let manuallyPaused = false;
+
+  function updateButton() {
+    const playing = !video.paused;
+    const label = playing ? "Mettre la vidéo d’arrière-plan en pause" : "Lire la vidéo d’arrière-plan";
+    button.dataset.playing = String(playing);
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  function setPlayback(play) {
+    if (video.error) return;
+    video.autoplay = play;
+    if (play) {
+      // Without JS or with reduced motion, the poster needs no MP4 download.
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      video.play().catch(() => {
+        if (video.paused) {
+          video.autoplay = false;
+          intro.classList.remove("has-video-frame");
+        }
+        updateButton();
+      });
+    } else {
+      video.pause();
+    }
+  }
+
+  button.addEventListener("click", () => {
+    manuallyPaused = !video.paused;
+    setPlayback(!manuallyPaused);
+  });
+  video.addEventListener("playing", () => intro.classList.add("has-video-frame"));
+  video.addEventListener("play", updateButton);
+  video.addEventListener("pause", updateButton);
+  video.addEventListener("error", () => {
+    intro.classList.remove("has-video-frame");
+    button.hidden = true;
+  });
+  const followPreference = () => {
+    if (motion.matches) intro.classList.remove("has-video-frame");
+    setPlayback(!motion.matches && !manuallyPaused);
+  };
+  motion.addEventListener("change", followPreference);
+  button.hidden = false;
+  updateButton();
+  followPreference();
+})();
+
 /* Homepage hero slider: peeking neighbours, floating card, progress bars, looping promo video.
    The promo video loops continuously; the carousel stays on it until the visitor moves on,
    while the other slides advance on a timer and come back to the video. */
