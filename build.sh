@@ -8,3 +8,4 @@ node tools/build-html.mjs dist
 python3 tests/check-site.py
 node tools/vendor-etudes.mjs
 node tests/verify-etudes-build.mjs
+node tools/email-assets.mjs dist
