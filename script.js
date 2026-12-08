@@ -61,17 +61,8 @@ function mailtoUrl(subject, body, to) {
 }
 
 function contactOutcome(res, result) {
-  if (!result || typeof result !== "object" || Array.isArray(result)) return "unknown";
-  // FormSubmit answers {"success": "true"|"false"}: read those strings as booleans.
-  const flag = v => (v === "true" ? true : v === "false" ? false : v);
-  const ok = flag(result.ok), success = flag(result.success), { error } = result;
-  if ([ok, success].some(flag => flag !== undefined && typeof flag !== "boolean")) return "unknown";
-  const positive = ok === true || success === true;
-  const negative = ok === false || success === false || Boolean(error);
-  if (positive) return res.ok && !negative ? "accepted" : "unknown";
-  // A timeout, conflict or server-side failure can occur after the request was processed.
-  if (res.status === 408 || res.status === 409 || res.status >= 500) return "unknown";
-  return negative ? "rejected" : "unknown";
+  if (!result || typeof result !== "object" || Array.isArray(result)) return "failed";
+  return res.ok && result.ok === true && !result.error ? "accepted" : "failed";
 }
 
 function wireContactForm() {
@@ -79,8 +70,6 @@ function wireContactForm() {
   if (!form || typeof fetch !== "function" || typeof AbortController !== "function") return;
   const submitBtn = form.querySelector('button[type="submit"]');
   const status = form.querySelector("[data-form-status]");
-  const copyBtn = document.querySelector("[data-copy-message]");
-  const copyStatus = document.querySelector("[data-copy-status]");
   if (!submitBtn || !status) return;
   const submitLabel = submitBtn.textContent;
   const labels = {
@@ -89,13 +78,14 @@ function wireContactForm() {
   };
   const fields = Object.keys(labels);
   function readFields(data) {
-    return Object.fromEntries(fields.map(key => [key, (data.get(key) || "").trim()]));
+    return Object.fromEntries(fields.map(key => [key, (data.get(key) || "").toString().trim()]));
   }
   let inFlight = false;
-  let needsRetryConsent = false;
 
-  // Delivered by FormSubmit to the ExoMaintenance inbox (the previous Supabase function no longer exists).
-  const EDGE_URL = "https://formsubmit.co/ajax/contact@exomaintenance.fr";
+  // ExoMaintenance "send-contact" function (Supabase project "exo form"): e-mails the request to the
+  // ExoMaintenance mailbox and keeps a backup copy. The publishable key below is public by design.
+  const EDGE_URL = "https://lkobagmpbemasaknbexw.supabase.co/functions/v1/send-contact";
+  const PUBLISHABLE_KEY = "sb_publishable_vtpOa_WJYVNtmsj4IowFVA_d4CEN4w1";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -108,32 +98,29 @@ function wireContactForm() {
       form.elements.namedItem(missing).focus();
       return;
     }
-    if (needsRetryConsent && !window.confirm("La demande précédente a peut-être déjà été reçue. Voulez-vous l’envoyer de nouveau malgré le risque de doublon ?")) return;
 
     inFlight = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Envoi en cours…";
-    status.textContent = "Envoi en cours. Attendez la réponse avant d’utiliser votre messagerie.";
-    if (copyStatus) copyStatus.textContent = "";
+    status.textContent = "Envoi en cours…";
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    let outcome = "unknown";
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    let outcome = "failed";
     try {
       const res = await fetch(EDGE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json", apikey: PUBLISHABLE_KEY },
         body: JSON.stringify({
-          "Nom": values.name, email: values.email, "Entreprise": values.company, "Téléphone": values.phone,
-          "Secteur": values.industry, "Type de projet": values.project, "Message": values.message,
-          _subject: `Site web – ${values.project || "Demande de devis"} – ${values.name}`,
-          _template: "table", _captcha: "false", _honey: data.get("website") || ""
+          ...values,
+          website: (data.get("website") || "").toString(),
+          page: typeof location === "object" && location ? String(location.pathname || "") : ""
         }),
         signal: controller.signal,
         redirect: "error"
       });
       outcome = contactOutcome(res, await res.json());
     } catch {
-      // A lost response (including a timeout) does not mean the service did not receive the request.
+      // Network error or timeout: handled below as a failed send.
     } finally {
       clearTimeout(timeout);
       inFlight = false;
@@ -142,37 +129,15 @@ function wireContactForm() {
     }
 
     if (outcome === "accepted") {
-      needsRetryConsent = false;
-      status.textContent = "Votre demande a été acceptée par le service de contact.";
+      status.textContent = "Merci, votre message a bien été envoyé. Notre équipe vous recontacte rapidement.";
       const current = new FormData(form);
       if (fields.every(key => current.get(key) === data.get(key))) form.reset();
-      else status.textContent += " Vos modifications depuis l’envoi n’ont pas été transmises.";
-    } else if (outcome === "rejected") {
-      status.textContent = "Le service a signalé un échec. Votre saisie est conservée. Vous pouvez nous écrire par e-mail ci-dessous.";
+      else status.textContent += " Vos modifications faites pendant l’envoi n’ont pas été transmises.";
     } else {
-      needsRetryConsent = true;
-      status.textContent = "Envoi non confirmé : votre demande a peut-être déjà été reçue. Vérifiez avant de la renvoyer pour éviter un doublon. Votre saisie est conservée.";
+      status.textContent = "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez dans un instant ; votre saisie est conservée.";
     }
   });
   form.hidden = false;
-
-  if (copyBtn && copyStatus && typeof navigator.clipboard?.writeText === "function") {
-    copyBtn.addEventListener("click", async () => {
-      const values = readFields(new FormData(form));
-      const text = fields.filter(key => values[key]).map(key => `${labels[key]} : ${values[key]}`).join("\n");
-      if (!text) {
-        copyStatus.textContent = "Aucun champ à copier. Vous pouvez rédiger votre demande dans votre messagerie.";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = "Message copié. Collez-le dans votre messagerie.";
-      } catch {
-        copyStatus.textContent = "Copie indisponible. Sélectionnez et copiez le texte du formulaire manuellement.";
-      }
-    });
-    copyBtn.hidden = false;
-  }
 }
 
 function wireNewsletterForm() {
