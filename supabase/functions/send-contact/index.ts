@@ -89,7 +89,18 @@ async function sendMail(f: Record<string, string>) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method === "GET") return json({ service: "send-contact", ready: Boolean(RESEND_API_KEY), to: TO.length });
+  if (req.method === "GET") {
+    // Health check; ?check=domains also lists the sending domains known to the Resend account (names and status only).
+    const info: Record<string, unknown> = { service: "send-contact", ready: Boolean(RESEND_API_KEY), to: TO.length };
+    if (new URL(req.url).searchParams.get("check") === "domains" && RESEND_API_KEY) {
+      const r = await fetch("https://api.resend.com/domains", { headers: { Authorization: `Bearer ${RESEND_API_KEY}` } });
+      const b = await r.json().catch(() => ({}));
+      info.domains = r.ok
+        ? (b?.data ?? []).map((d: Record<string, unknown>) => ({ name: d.name, status: d.status, region: d.region }))
+        : { status: r.status, message: b?.message ?? null };
+    }
+    return json(info);
+  }
   if (req.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
 
   let raw: Record<string, unknown>;
@@ -126,6 +137,7 @@ Deno.serve(async (req) => {
   }
 
   if (mail.ok) return json({ ok: true, emailed: true, stored });
-  if (stored) return json({ ok: true, emailed: false, stored, error: mail.error });
+  // Saved in the backup table: the request is received even if the e-mail could not leave yet.
+  if (stored) return json({ ok: true, emailed: false, stored });
   return json({ ok: false, error: "send_failed", detail: mail.error }, 502);
 });

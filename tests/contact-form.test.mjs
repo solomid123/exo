@@ -109,6 +109,12 @@ test("HTTP 200 + ok: true is a success; all fields travel as JSON to the send-co
   checkIdle(h, 1);
 });
 
+test("the function never answers a received request with an error field the page would read as a failure", () => {
+  const okReplies = fn.match(/json\(\{ ok: true[^}]*\}/g) || [];
+  assert.ok(okReplies.length >= 2);
+  for (const reply of okReplies) assert.ok(!/\berror\b/.test(reply), reply);
+});
+
 test("a request saved but not yet e-mailed still counts as received", async () => {
   const h = page(() => response({ ok: true, emailed: false, stored: true }));
   await h.submit();
