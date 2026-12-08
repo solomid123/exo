@@ -1,0 +1,6 @@
+# Supabase project "exo form" (lkobagmpbemasaknbexw), deployed from main by the GitHub integration.
+project_id = "lkobagmpbemasaknbexw"
+
+[functions.send-contact]
+# Public website form: the function does its own validation, honeypot and rate limiting.
+verify_jwt = false

@@ -5,6 +5,7 @@ import vm from "node:vm";
 
 const source = await readFile(new URL("../script.js", import.meta.url), "utf8");
 const html = await readFile(new URL("../contact.html", import.meta.url), "utf8");
+const fn = await readFile(new URL("../supabase/functions/send-contact/index.ts", import.meta.url), "utf8");
 const fixture = {
   name: " Équipe fictive ", email: "test@example.invalid", company: "Usine fictive", phone: "poste test",
   industry: "Autre", project: "CAO / plans", message: "Essai local A\nEssai local B", website: ""
@@ -21,14 +22,10 @@ function element(props = {}) {
 }
 
 // Exercise the real page script without access to the network, mail, console or system clipboard.
-function page(reply, { clipboard = true, copyDenied = false, legacyMarkup = false, ...options } = {}) {
-  const h = {
-    values: { ...fixture }, requests: [], writes: [], logs: 0, navigations: 0, resets: 0,
-    confirmations: 0, consent: false, valid: true, timers: new Map()
-  };
+function page(reply, options = {}) {
+  const h = { values: { ...fixture }, requests: [], logs: 0, navigations: 0, resets: 0, confirmations: 0, valid: true, timers: new Map() };
   const submit = element({ disabled: false, textContent: "Envoyer le message" });
-  const copy = element({ hidden: true });
-  const status = element(), copyStatus = element();
+  const status = element();
   const form = element({
     hidden: true,
     querySelector: s => ({ 'button[type="submit"]': submit, "[data-form-status]": status })[s],
@@ -37,14 +34,13 @@ function page(reply, { clipboard = true, copyDenied = false, legacyMarkup = fals
     reset() { h.resets++; h.values = Object.fromEntries(Object.keys(fixture).map(k => [k, ""])); }
   });
   const nodes = { "[data-mail-form]": form };
-  if (!legacyMarkup) Object.assign(nodes, { "[data-copy-message]": copy, "[data-copy-status]": copyStatus });
   const navigate = () => { h.navigations++; };
   const location = { set href(_) { navigate(); }, assign: navigate, replace: navigate };
   let timerID = 0;
   const context = {
     document: { addEventListener() {}, querySelector: s => nodes[s], createElement: () => ({ click: navigate }), location },
-    window: { matchMedia: () => ({ matches: true }), open: navigate, location, confirm() { h.confirmations++; return h.consent; } },
-    navigator: { clipboard: clipboard && { async writeText(text) { if (copyDenied) throw Error(); h.writes.push(text); } } },
+    window: { matchMedia: () => ({ matches: true }), open: navigate, location, confirm() { h.confirmations++; return true; } },
+    navigator: {},
     console: new Proxy({}, { get: () => () => { h.logs++; } }),
     FormData: class extends Map { constructor() { super(Object.entries(h.values)); } },
     AbortController, setTimeout(fn, ms) { h.timers.set(++timerID, { fn, ms }); return timerID; },
@@ -53,7 +49,7 @@ function page(reply, { clipboard = true, copyDenied = false, legacyMarkup = fals
   };
   vm.runInNewContext(source + "\nwireContactForm();", context);
   return Object.assign(h, {
-    form, button: submit, copy, status, copyStatus,
+    form, button: submit, status,
     submit() {
       let prevented = false;
       const task = form.fire("submit", { preventDefault() { prevented = true; } });
@@ -70,93 +66,78 @@ function checkIdle(h, requests) {
   assert.equal(h.requests.length, requests);
   assert.equal(h.navigations, 0);
   assert.equal(h.logs, 0);
-  assert.equal(h.writes.length, 0);
+  assert.equal(h.confirmations, 0);
 }
 
-test("the static mail route needs no script, never serializes a draft, and has a visible address", () => {
+test("the form needs script, has a honeypot and a no-script address, and the manual e-mail fallback is gone", () => {
   assert.ok(/<form\b[^>]*data-mail-form[^>]*method="post"[^>]*hidden[^>]*>/.test(html));
   assert.ok(!/<form\b[^>]*action="javascript:/.test(html));
-  assert.ok(/<\/form>[\s\S]*?<h3>Envoyer par e-mail<\/h3>[\s\S]*?<noscript>[\s\S]*?projets@exomaintenance\.fr/.test(html));
-  assert.ok(/<a href="mailto:projets@exomaintenance\.fr">Ouvrir ma messagerie<\/a>/.test(html));
+  assert.ok(/<\/form>\s*<noscript>[\s\S]*?projets@exomaintenance\.fr[\s\S]*?<\/noscript>/.test(html));
+  assert.ok(!html.includes("Envoyer par e-mail") && !html.includes("data-copy-message") && !html.includes("Copier le message"));
+  assert.ok(!source.includes("non confirmé") && !source.includes("doublon"));
   assert.ok(!/href="mailto:[^"]*\?/.test(html));
-  assert.ok(/<button type="button" data-copy-message hidden>/.test(html));
-  for (const attr of ["data-form-status", "data-copy-status"]) assert.ok(html.includes(`role="status" ${attr}`));
+  assert.ok(html.includes('role="status" data-form-status'));
   assert.ok(/aria-hidden="true">\s*Site web[^<]*<input type="text" name="website" tabindex="-1" autocomplete="off"/.test(html));
   const h = page(() => {}, { fetch: undefined });
-  assert.ok(h.form.hidden && h.copy.hidden);
+  assert.ok(h.form.hidden);
   checkIdle(h, 0);
 });
 
-test("FormSubmit's string acknowledgement is accepted and its string refusal is reported", async () => {
-  const ok = page(() => response({ success: "true", message: "The form was submitted successfully." }));
-  await ok.submit();
-  assert.equal(ok.resets, 1);
-  assert.match(ok.status.textContent, /acceptée par le service/);
-  const refused = page(() => response({ success: "false", message: "This form needs Activation." }));
-  await refused.submit();
-  assert.equal(refused.resets, 0);
-  assert.match(refused.status.textContent, /signalé un échec/);
+test("no private sending key is ever shipped in the site or the repository code", () => {
+  for (const text of [source, html, fn]) assert.ok(!/\bre_[A-Za-z0-9_]{20,}/.test(text));
+  assert.ok(fn.includes('Deno.env.get("RESEND_API_KEY")'));
 });
 
-for (const flag of ["ok", "success"]) {
-  test(`HTTP 2xx + explicit ${flag}: true acknowledges the request; current and legacy fields travel in JSON only`, async () => {
-    const h = page(() => response({ [flag]: true, error: null }, 202));
-    if (flag === "ok") { h.values.project = ""; h.values.website = "synthetic-trap"; }
-    const before = { ...h.values };
-    assert.equal(h.form.hidden, false);
-    checkIdle(h, 0);
-    await h.submit();
-    assert.equal(h.resets, 1);
-    assert.match(h.status.textContent, /acceptée par le service/);
-    const { url, init } = h.requests[0], target = new URL(url), data = JSON.parse(init.body);
-    assert.ok(target.protocol === "https:" && target.hostname === "formsubmit.co");
-    assert.ok(target.pathname === "/ajax/contact@exomaintenance.fr" && !target.search && !target.hash);
-    assert.equal(init.method, "POST");
-    assert.equal(init.redirect, "error");
-    assert.ok(JSON.stringify(init.headers) === JSON.stringify({ "Content-Type": "application/json", Accept: "application/json" }));
-    const sent = { name: "Nom", email: "email", company: "Entreprise", phone: "Téléphone", industry: "Secteur", project: "Type de projet", message: "Message" };
-    for (const [k, label] of Object.entries(sent)) assert.ok(data[label] === before[k].trim(), `serialized field: ${k}`);
-    assert.ok(data._honey === before.website);
-    assert.ok(data._subject.includes(before.project || "Demande de devis") && data._template === "table" && data._captcha === "false");
-    checkIdle(h, 1);
-  });
-}
+test("HTTP 200 + ok: true is a success; all fields travel as JSON to the send-contact function", async () => {
+  const h = page(() => response({ ok: true, emailed: true, stored: true }));
+  h.values.website = "synthetic-trap";
+  const before = { ...h.values };
+  assert.equal(h.form.hidden, false);
+  checkIdle(h, 0);
+  await h.submit();
+  assert.equal(h.resets, 1);
+  assert.match(h.status.textContent, /bien été envoyé/);
+  const { url, init } = h.requests[0], target = new URL(url), data = JSON.parse(init.body);
+  assert.ok(target.protocol === "https:" && target.hostname === "lkobagmpbemasaknbexw.supabase.co");
+  assert.ok(target.pathname === "/functions/v1/send-contact" && !target.search && !target.hash);
+  assert.equal(init.method, "POST");
+  assert.equal(init.redirect, "error");
+  assert.equal(init.headers["Content-Type"], "application/json");
+  assert.match(init.headers.apikey, /^sb_publishable_/);
+  for (const k of ["name", "email", "company", "phone", "industry", "project", "message"]) assert.equal(data[k], before[k].trim(), `serialized field: ${k}`);
+  assert.equal(data.website, "synthetic-trap");
+  checkIdle(h, 1);
+});
 
-for (const [name, reply, rejected] of [
-  ["explicit rejection", () => response({ success: false }), true],
-  ["HTTP rejection with an error", () => response({ error: "private-provider-diagnostic" }, 422), true],
-  ["positive and negative flags", () => response({ ok: true, success: false })],
-  ["inverted conflicting flags", () => response({ success: true, ok: false })],
-  ["positive flag and explicit error", () => response({ success: true, error: "private-provider-diagnostic" })],
+test("a request saved but not yet e-mailed still counts as received", async () => {
+  const h = page(() => response({ ok: true, emailed: false, stored: true }));
+  await h.submit();
+  assert.equal(h.resets, 1);
+  assert.match(h.status.textContent, /bien été envoyé/);
+});
+
+for (const [name, reply] of [
+  ["explicit failure", () => response({ ok: false, error: "send_failed" }, 502)],
+  ["validation refusal", () => response({ ok: false, error: "invalid_fields" }, 422)],
+  ["rate limit", () => response({ ok: false, error: "rate_limited" }, 429)],
+  ["positive flag with an error", () => response({ ok: true, error: "private-provider-diagnostic" })],
   ["non-2xx despite positive flag", () => response({ ok: true }, 503)],
-  ["upstream error after possible processing", () => response({ error: "private-provider-diagnostic" }, 502)],
-  ["HTTP timeout", () => response({ ok: false }, 408)],
-  ["HTTP conflict", () => response({ error: "private-provider-diagnostic" }, 409)],
   ["missing acknowledgement", () => response({})],
-  ["non-boolean flag", () => response({ success: "yes" })],
+  ["string flag", () => response({ ok: "true" })],
   ["null JSON", () => response(null)],
   ["malformed JSON", () => ({ ok: true, json() { throw SyntaxError("private-provider-diagnostic"); } })],
   ["lost response", () => Promise.reject(TypeError("private-provider-diagnostic"))]
 ]) {
-  test(`${name}: retain entries without retry, disclosure or mail launch`, async () => {
+  test(`${name}: keep the entries, show a short retry message, no disclosure`, async () => {
     const h = page(reply);
     await h.submit();
     assert.equal(h.resets, 0);
     assert.ok(JSON.stringify(h.values) === JSON.stringify(fixture));
-    assert.match(h.status.textContent, rejected ? /signalé un échec/ : /non confirmé.*doublon/);
+    assert.match(h.status.textContent, /n’a pas abouti.*saisie est conservée/);
     assert.ok(!h.status.textContent.includes("private-provider-diagnostic"));
     checkIdle(h, 1);
   });
 }
-
-test("missing optional copy controls cannot break primary submission during a rollout", async () => {
-  const h = page(() => response({ success: true }), { legacyMarkup: true });
-  delete h.values.website;
-  await h.submit();
-  assert.ok(JSON.parse(h.requests[0].init.body)._honey === "");
-  assert.equal(h.resets, 1);
-  checkIdle(h, 1);
-});
 
 test("native validation and whitespace-only required fields do not make a request", async () => {
   const h = page(() => response({ ok: true }));
@@ -186,7 +167,7 @@ test("a second submit while awaiting a response cannot send again or clear newer
   checkIdle(h, 1);
 });
 
-test("the cutoff includes a stalled response body; resending requires an explicit choice", async () => {
+test("a stalled response is cut off after 20 s and the visitor can simply resend", async () => {
   let started;
   const reading = new Promise(r => { started = r; });
   const h = page(({ signal }) => h.requests.length > 1 ? response({ ok: true }) : ({
@@ -198,46 +179,15 @@ test("the cutoff includes a stalled response body; resending requires an explici
   const pending = h.submit();
   await reading;
   const [cutoff] = h.timers.values();
-  assert.equal(cutoff.ms, 15000);
+  assert.equal(cutoff.ms, 20000);
   cutoff.fn();
   await pending;
   assert.ok(h.requests[0].init.signal.aborted);
-  assert.match(h.status.textContent, /non confirmé/);
+  assert.match(h.status.textContent, /n’a pas abouti/);
   assert.ok(JSON.stringify(h.values) === JSON.stringify(fixture));
   checkIdle(h, 1);
   await h.submit();
-  assert.equal(h.confirmations, 1);
-  checkIdle(h, 1);
-  h.consent = true;
-  await h.submit();
   assert.equal(h.resets, 1);
+  assert.match(h.status.textContent, /bien été envoyé/);
   checkIdle(h, 2);
-});
-
-test("copy is local and opt-in, uses current visible fields, and does not change the delivery status", async () => {
-  const h = page(() => response({ ok: false }));
-  await h.submit();
-  const deliveryStatus = h.status.textContent;
-  checkIdle(h, 1);
-  h.values.message += " modifié";
-  h.values.website = "synthetic-trap";
-  assert.equal(h.copy.hidden, false);
-  await h.copy.fire("click");
-  assert.equal(h.writes.length, 1);
-  assert.ok(Object.entries(h.values).every(([k, v]) => k === "website" ? !h.writes[0].includes(v) : h.writes[0].includes(v.trim())));
-  assert.match(h.copyStatus.textContent, /copié/);
-  assert.equal(h.status.textContent, deliveryStatus);
-  assert.equal(h.requests.length, 1);
-  assert.equal(h.logs + h.navigations + h.resets, 0);
-});
-
-test("unavailable or denied clipboard does not prevent manual email", async () => {
-  const unsupported = page(() => {}, { clipboard: false });
-  assert.ok(unsupported.copy.hidden);
-  checkIdle(unsupported, 0);
-  const denied = page(() => {}, { copyDenied: true });
-  await denied.copy.fire("click");
-  assert.match(denied.copyStatus.textContent, /manuellement/);
-  assert.ok(JSON.stringify(denied.values) === JSON.stringify(fixture));
-  checkIdle(denied, 0);
 });
