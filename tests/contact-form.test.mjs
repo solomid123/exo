@@ -87,6 +87,17 @@ test("the static mail route needs no script, never serializes a draft, and has a
   checkIdle(h, 0);
 });
 
+test("FormSubmit's string acknowledgement is accepted and its string refusal is reported", async () => {
+  const ok = page(() => response({ success: "true", message: "The form was submitted successfully." }));
+  await ok.submit();
+  assert.equal(ok.resets, 1);
+  assert.match(ok.status.textContent, /acceptée par le service/);
+  const refused = page(() => response({ success: "false", message: "This form needs Activation." }));
+  await refused.submit();
+  assert.equal(refused.resets, 0);
+  assert.match(refused.status.textContent, /signalé un échec/);
+});
+
 for (const flag of ["ok", "success"]) {
   test(`HTTP 2xx + explicit ${flag}: true acknowledges the request; current and legacy fields travel in JSON only`, async () => {
     const h = page(() => response({ [flag]: true, error: null }, 202));
@@ -98,14 +109,15 @@ for (const flag of ["ok", "success"]) {
     assert.equal(h.resets, 1);
     assert.match(h.status.textContent, /acceptée par le service/);
     const { url, init } = h.requests[0], target = new URL(url), data = JSON.parse(init.body);
-    assert.ok(target.protocol === "https:" && target.hostname.endsWith(".supabase.co"));
-    assert.ok(target.pathname === "/functions/v1/send-contact" && !target.search && !target.hash);
+    assert.ok(target.protocol === "https:" && target.hostname === "formsubmit.co");
+    assert.ok(target.pathname === "/ajax/contact@exomaintenance.fr" && !target.search && !target.hash);
     assert.equal(init.method, "POST");
     assert.equal(init.redirect, "error");
-    assert.ok(JSON.stringify(init.headers) === JSON.stringify({ "Content-Type": "application/json" }));
-    assert.ok(Object.keys(data).length === Object.keys(before).length + 1);
-    for (const k of Object.keys(before)) assert.ok(data[k] === before[k].trim(), `serialized field: ${k}`);
-    assert.ok(data.subject === (before.project || "Demande de devis"));
+    assert.ok(JSON.stringify(init.headers) === JSON.stringify({ "Content-Type": "application/json", Accept: "application/json" }));
+    const sent = { name: "Nom", email: "email", company: "Entreprise", phone: "Téléphone", industry: "Secteur", project: "Type de projet", message: "Message" };
+    for (const [k, label] of Object.entries(sent)) assert.ok(data[label] === before[k].trim(), `serialized field: ${k}`);
+    assert.ok(data._honey === before.website);
+    assert.ok(data._subject.includes(before.project || "Demande de devis") && data._template === "table" && data._captcha === "false");
     checkIdle(h, 1);
   });
 }
@@ -121,7 +133,7 @@ for (const [name, reply, rejected] of [
   ["HTTP timeout", () => response({ ok: false }, 408)],
   ["HTTP conflict", () => response({ error: "private-provider-diagnostic" }, 409)],
   ["missing acknowledgement", () => response({})],
-  ["non-boolean flag", () => response({ success: "true" })],
+  ["non-boolean flag", () => response({ success: "yes" })],
   ["null JSON", () => response(null)],
   ["malformed JSON", () => ({ ok: true, json() { throw SyntaxError("private-provider-diagnostic"); } })],
   ["lost response", () => Promise.reject(TypeError("private-provider-diagnostic"))]
@@ -141,7 +153,7 @@ test("missing optional copy controls cannot break primary submission during a ro
   const h = page(() => response({ success: true }), { legacyMarkup: true });
   delete h.values.website;
   await h.submit();
-  assert.ok(JSON.parse(h.requests[0].init.body).website === "");
+  assert.ok(JSON.parse(h.requests[0].init.body)._honey === "");
   assert.equal(h.resets, 1);
   checkIdle(h, 1);
 });
