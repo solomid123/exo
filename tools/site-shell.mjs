@@ -134,7 +134,7 @@ export function footerMarkup(year) {
       <div><h2>Contact</h2><div class="end-links">
         <a href="mailto:contact@exomaintenance.fr">contact@exomaintenance.fr</a>
         <a href="mailto:projets@exomaintenance.fr">projets@exomaintenance.fr</a>
-        <a href="tel:+33758551524">+33 7 58 55 15 24</a></div>
+        <a href="tel:+33745768010">+33 7 45 76 80 10</a></div>
         <form class="end-newsletter" data-newsletter-form hidden>
           <label class="sr-only" for="newsletter-email">Votre adresse e-mail</label>
           <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="Votre e-mail" required>

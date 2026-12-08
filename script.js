@@ -62,7 +62,9 @@ function mailtoUrl(subject, body, to) {
 
 function contactOutcome(res, result) {
   if (!result || typeof result !== "object" || Array.isArray(result)) return "unknown";
-  const { ok, success, error } = result;
+  // FormSubmit answers {"success": "true"|"false"}: read those strings as booleans.
+  const flag = v => (v === "true" ? true : v === "false" ? false : v);
+  const ok = flag(result.ok), success = flag(result.success), { error } = result;
   if ([ok, success].some(flag => flag !== undefined && typeof flag !== "boolean")) return "unknown";
   const positive = ok === true || success === true;
   const negative = ok === false || success === false || Boolean(error);
@@ -92,7 +94,8 @@ function wireContactForm() {
   let inFlight = false;
   let needsRetryConsent = false;
 
-  const EDGE_URL = "https://koowuhkrnqbtpnkqkbpw.supabase.co/functions/v1/send-contact";
+  // Delivered by FormSubmit to the ExoMaintenance inbox (the previous Supabase function no longer exists).
+  const EDGE_URL = "https://formsubmit.co/ajax/contact@exomaintenance.fr";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -118,8 +121,13 @@ function wireContactForm() {
     try {
       const res = await fetch(EDGE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, subject: values.project || "Demande de devis", website: data.get("website") || "" }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          "Nom": values.name, email: values.email, "Entreprise": values.company, "Téléphone": values.phone,
+          "Secteur": values.industry, "Type de projet": values.project, "Message": values.message,
+          _subject: `Site web – ${values.project || "Demande de devis"} – ${values.name}`,
+          _template: "table", _captcha: "false", _honey: data.get("website") || ""
+        }),
         signal: controller.signal,
         redirect: "error"
       });
